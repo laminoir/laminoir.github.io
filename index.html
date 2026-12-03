@@ -3,76 +3,82 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lamia Chowdhury — Portfolio</title>
-<meta name="description" content="Portfolio of Lamia Chowdhury, computer science student.">
+<title>Lamia Chowdhury — packet.capture</title>
+<meta name="description" content="Portfolio of Lamia Chowdhury, presented as a live network capture.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="nav">
-  <a class="logo" href="#top">Lamia<span>.</span></a>
+<canvas id="net" aria-hidden="true"></canvas>
+<div class="scan" aria-hidden="true"></div>
+
+<header class="bar">
+  <span class="rec"><i></i>CAPTURING</span>
   <nav>
-    <a href="#about">About</a>
-    <a href="#skills">Skills</a>
-    <a href="#projects">Projects</a>
-    <a href="#contact">Contact</a>
-    <button id="theme" aria-label="Toggle dark mode">◐</button>
+    <a href="#f1">01 hello</a><a href="#f2">02 stack</a><a href="#f3">03 routes</a><a href="#f4">04 shell</a><a href="#f5">05 connect</a>
   </nav>
+  <span id="clock" class="clock">--:--:--</span>
 </header>
 
-<main id="top">
-  <section class="hero">
-    <p class="eyebrow">Hi, I'm</p>
-    <h1>Lamia Chowdhury</h1>
-    <p class="lead">Computer science student who enjoys C programming, networking and building small things that work.</p>
-    <div class="cta">
-      <a class="btn primary" href="#projects">See my work</a>
-      <a class="btn" href="https://github.com/laminoir">GitHub</a>
+<main>
+  <section class="hero" id="f1">
+    <p class="meta">Frame 1 · src=<b>lamia</b> dst=<b>you</b> proto=<b>HELLO/1.0</b></p>
+    <h1 id="name" data-text="LAMIA CHOWDHURY">LAMIA CHOWDHURY</h1>
+    <p class="type"><span id="typed"></span><span class="caret">▍</span></p>
+    <p class="hint">move your mouse — the network follows. <a href="#f4">or open the shell ↓</a></p>
+  </section>
+
+  <section id="f2">
+    <h2><em>02</em> Payload: stack</h2>
+    <div class="grid stack">
+      <div class="tile" data-lvl="L7"><b>C</b><span>where I think best</span></div>
+      <div class="tile" data-lvl="L7"><b>Python</b><span>glue &amp; scripts</span></div>
+      <div class="tile" data-lvl="L4"><b>TCP / UDP</b><span>CSE421 territory</span></div>
+      <div class="tile" data-lvl="L3"><b>Routing</b><span>packets find a way</span></div>
+      <div class="tile" data-lvl="L2"><b>Arduino</b><span>bits meet the world</span></div>
+      <div class="tile" data-lvl="L1"><b>Linux · zsh</b><span>home sweet shell</span></div>
     </div>
   </section>
 
-  <section id="about">
-    <h2>About</h2>
-    <p>I'm studying computer science and learning by building. My coursework covers C programming, data structures and computer networks (CSE421). I like understanding how things work under the hood, from sockets to the shell.</p>
-    <p>Currently looking for internships and projects to grow with.</p>
-  </section>
-
-  <section id="skills">
-    <h2>Skills</h2>
-    <ul class="chips">
-      <li>C</li><li>Python</li><li>Linux / zsh</li><li>Git &amp; GitHub</li>
-      <li>Networking</li><li>Arduino</li><li>HTML &amp; CSS</li>
-    </ul>
-  </section>
-
-  <section id="projects">
-    <h2>Projects</h2>
-    <div class="cards">
-      <article class="card">
-        <h3>CSE421 Networking Labs</h3>
-        <p>Lab work on computer networks: packet analysis and protocol experiments.</p>
-        <a href="https://github.com/laminoir">View on GitHub →</a>
-      </article>
-      <article class="card">
-        <h3>C Practice Programs</h3>
-        <p>Collection of C programs covering sorting, file handling and problem solving.</p>
-        <a href="https://github.com/laminoir">View on GitHub →</a>
-      </article>
-      <article class="card">
-        <h3>Arduino Experiments</h3>
-        <p>Small hardware projects built with Arduino and sensors.</p>
-        <a href="https://github.com/laminoir">View on GitHub →</a>
-      </article>
+  <section id="f3">
+    <h2><em>03</em> Routing table: projects</h2>
+    <p class="sub">Click a route to inspect it.</p>
+    <div class="routes">
+      <details open>
+        <summary><code>10.4.21.0/24</code><strong>CSE421 Networking Labs</strong><span class="ttl">ttl=64</span></summary>
+        <p>Lab work on computer networks: packet capture, protocol behaviour and reading what the wire actually says.</p>
+        <a href="https://github.com/laminoir">next hop → github.com/laminoir</a>
+      </details>
+      <details>
+        <summary><code>10.0.0.0/8</code><strong>C Practice Programs</strong><span class="ttl">ttl=128</span></summary>
+        <p>Sorting, file handling and problem solving in plain C. No frameworks, just pointers and patience.</p>
+        <a href="https://github.com/laminoir">next hop → github.com/laminoir</a>
+      </details>
+      <details>
+        <summary><code>192.168.1.0/24</code><strong>Arduino Experiments</strong><span class="ttl">ttl=32</span></summary>
+        <p>Small hardware projects: sensors, LEDs and the satisfaction of a blinking thing you built.</p>
+        <a href="https://github.com/laminoir">next hop → github.com/laminoir</a>
+      </details>
     </div>
   </section>
 
-  <section id="contact">
-    <h2>Contact</h2>
-    <p>Want to work together or just say hi?</p>
-    <a class="btn primary" href="https://github.com/laminoir">github.com/laminoir</a>
+  <section id="f4">
+    <h2><em>04</em> Interactive shell</h2>
+    <p class="sub">Try <code>help</code>. Everything on this page is also in here.</p>
+    <div class="term" id="term">
+      <div id="out"></div>
+      <label class="line"><span class="ps">visitor@lamia ~ %</span>
+        <input id="in" autocomplete="off" spellcheck="false" aria-label="terminal input"></label>
+    </div>
+  </section>
+
+  <section id="f5">
+    <h2><em>05</em> Connect</h2>
+    <a class="big" href="https://github.com/laminoir">github.com/laminoir <span>→</span></a>
+    <p class="sub">Open to internships, collabs and good conversations about sockets.</p>
   </section>
 </main>
 
-<footer>© <span id="y"></span> Lamia Chowdhury</footer>
+<footer>EOF — <span id="y"></span> Lamia Chowdhury · 0 packets dropped</footer>
 <script src="script.js"></script>
 </body>
 </html>
