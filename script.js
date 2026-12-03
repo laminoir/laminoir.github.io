@@ -78,9 +78,9 @@ const cmds={
   theme       cycle accent colour
   clear       wipe the screen`),
   whoami:()=>say('lamia chowdhury — CSE student at BRAC University, frontend developer growing into full stack.'),
-  about:()=>say('BSc in CSE at BRAC University (2023-2026), major in AI & machine learning.\nI build responsive web apps and learn by shipping real projects:\na 3D flight sim, a banking system in assembly, and web apps.\nMember of BUCC and the BRAC Cultural Club.'),
+  about:()=>say('BSc in CSE at BRAC University (2023-2026), major in AI & machine learning.\nI build responsive web apps and learn by shipping real projects:\na 3D flight game, a banking system in assembly, and web apps.\nMember of BUCC and the BRAC Cultural Club.'),
   skills:()=>say('frontend:  HTML, CSS, JavaScript, Bootstrap, React, Next.js\nbackend:   Node.js\ndata:      MySQL, MongoDB, MariaDB\nlanguages: JavaScript, Python, C, Assembly\ntools:     Git, GitHub, Replit, Claude Code'),
-  projects:()=>say('SkyDrift               (3D flight sim, OpenGL)\nBanking System         (assembly language)\nQuiet Hunter           (mobile web app / PWA)\nPacket Loss Tracker    (Express + SQLite full stack)\nAttention Packet Loss  (frontend app)\n→ github.com/laminoir'),
+  projects:()=>say('SkyDrift: Infinite      (3D flight game, Python + PyOpenGL)\nBanking System         (assembly language)\nQuiet Hunter           (mobile web app / PWA)\nPacket Loss Tracker    (Express + SQLite full stack)\nAttention Packet Loss  (frontend app)\n→ github.com/laminoir'),
   contact:()=>say('lamia.chowdhury0014@gmail.com\ngithub.com/laminoir','ok'),
   hire:()=>say('200 OK — Lamia is available for frontend / full stack roles.\nlamia.chowdhury0014@gmail.com','ok'),
   ls:()=>say('about  skills  projects  contact  secrets.txt'),
