@@ -14,7 +14,7 @@
 <header class="bar">
   <span class="rec"><i></i>CAPTURING</span>
   <nav>
-    <a href="#f1">01 hello</a><a href="#f2">02 about</a><a href="#f3">03 projects</a><a href="#f4">04 shell</a><a href="#f5">05 connect</a>
+    <a href="#f1">01 hello</a><a href="#f2">02 about</a><a href="#f3">03 projects</a><a href="#fd">04 design</a><a href="#f4">05 shell</a><a href="#f5">06 connect</a>
   </nav>
   <span id="clock" class="clock">--:--:--</span>
 </header>
@@ -78,8 +78,27 @@
     </div>
   </section>
 
+  <section id="fd">
+    <h2><em>04</em> Design</h2>
+    <p class="sub">I design in Figma, Canva, Illustrator and Photoshop. This is the design language of this very site. Click a swatch to copy its color.</p>
+    <div class="swatches" id="sw">
+      <button style="--c:#070b12" data-hex="#070b12"><b>ink</b><span>#070b12</span></button>
+      <button style="--c:#d7e3f4;color:#070b12" data-hex="#d7e3f4"><b>signal</b><span>#d7e3f4</span></button>
+      <button style="--c:#7dffb2;color:#070b12" data-hex="#7dffb2"><b>goodput</b><span>#7dffb2</span></button>
+      <button style="--c:#ff5cc8;color:#070b12" data-hex="#ff5cc8"><b>loss</b><span>#ff5cc8</span></button>
+      <button style="--c:#5cd6ff;color:#070b12" data-hex="#5cd6ff"><b>link</b><span>#5cd6ff</span></button>
+      <button style="--c:#ffd166;color:#070b12" data-hex="#ffd166"><b>warn</b><span>#ffd166</span></button>
+    </div>
+    <p class="note" id="swMsg">&nbsp;</p>
+    <div class="grid stack">
+      <div class="tile spec" data-lvl="TYPE"><b class="big-type">Aa</b><span>system monospace · 800 for display, 400 for body, wide-tracked caps for labels</span></div>
+      <div class="tile spec" data-lvl="MOTIF"><div class="pktline"><i></i></div><span>one idea everywhere: a packet moving along a link. Green means delivered, pink means lost.</span></div>
+      <div class="tile spec" data-lvl="TOOLS"><b>Figma · Canva</b><span>Illustrator · Photoshop · Tinkercad</span></div>
+    </div>
+  </section>
+
   <section id="f4">
-    <h2><em>04</em> Interactive shell</h2>
+    <h2><em>05</em> Interactive shell</h2>
     <p class="sub">Try <code>help</code>. Everything on this page is also in here.</p>
     <div class="term" id="term">
       <div id="out"></div>
@@ -89,7 +108,7 @@
   </section>
 
   <section id="f5">
-    <h2><em>05</em> Connect</h2>
+    <h2><em>06</em> Connect</h2>
     <a class="big" href="mailto:lamia.chowdhury0014@gmail.com">lamia.chowdhury0014@gmail.com <span>→</span></a>
     <p><a href="https://github.com/laminoir">github.com/laminoir</a></p>
     <p class="sub">Looking for a frontend or full stack developer role. Let's build something.</p>

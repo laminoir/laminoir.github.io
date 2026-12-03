@@ -120,3 +120,10 @@ inp.addEventListener('keydown',async e=>{
 });
 term.addEventListener('click',()=>inp.focus());
 say('Welcome. Type "help" to see what this shell knows.','ok');
+
+/* ---------- design section: click-to-copy swatches ---------- */
+document.getElementById('sw').addEventListener('click',async e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const hex=b.dataset.hex,m=document.getElementById('swMsg');
+  try{await navigator.clipboard.writeText(hex);m.textContent='copied '+hex}catch{m.textContent=hex+' (copy manually)'}
+});
