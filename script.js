@@ -78,7 +78,7 @@ const cmds={
   theme       cycle accent colour
   clear       wipe the screen`),
   whoami:()=>say('lamia chowdhury — CSE student at BRAC University, frontend developer growing into full stack.'),
-  about:()=>say('BSc in CSE at BRAC University (2023-2027), major in AI & machine learning.\nI build responsive web apps and learn by shipping real projects:\na 3D flight game, a banking system in assembly, and web apps.\nMember of BUAC and the BRAC Cultural Club.'),
+  about:()=>say('BSc in CSE at BRAC University (2023-2027), major in AI & machine learning.\nI build responsive web apps and learn by shipping real projects:\na 3D flight game, a banking system in assembly, and web apps.\nScout in my younger years (certified). Member of BUAC and the BRAC Cultural Club.'),
   skills:()=>say('frontend:  HTML, CSS, JavaScript, Bootstrap, React, Next.js\nbackend:   Node.js\ndata:      MySQL, MongoDB, MariaDB\nlanguages: JavaScript, Python, C, Assembly\ntools:     Git, GitHub, Replit, emu8086, Claude Code\ndesign:    Figma, Canva, Illustrator, Photoshop, Tinkercad'),
   projects:()=>say('SkyDrift: Infinite      (3D flight game, Python + PyOpenGL)\nBanking System         (assembly language)\nQuiet Hunter           (mobile web app / PWA)\nPacket Loss Tracker    (Express + SQLite full stack)\nAttention Packet Loss  (frontend app)\n→ github.com/laminoir'),
   contact:()=>say('lamia.chowdhury0014@gmail.com\ngithub.com/laminoir','ok'),
