@@ -15,7 +15,7 @@ function scramble(){
 scramble();nameEl.addEventListener('mouseenter',scramble);
 
 /* ---------- typed tagline ---------- */
-const lines=['I build the whole request: UI to database.','frontend ↔ API ↔ data, end to end.','I read packets, so I debug the network too.','currently: open to full stack roles.'];
+const lines=['I build the whole request: UI to database.','frontend ↔ API ↔ data, end to end.','learning by shipping real projects.','currently: open to full stack roles.'];
 let li=0,ci=0,del=false;
 (function tick(){
   const s=lines[li];$('#typed').textContent=s.slice(0,ci);
@@ -77,10 +77,10 @@ const cmds={
   hire        the important one\n  neofetch    system info
   theme       cycle accent colour
   clear       wipe the screen`),
-  whoami:()=>say('lamia chowdhury — aspiring full stack developer. cs student, network nerd.'),
-  about:()=>say('I want to build whole products, not just one layer.\nMy edge: a networking and C foundation, so I know what happens\nbetween the browser and the database.'),
-  skills:()=>say('frontend: HTML, CSS, JavaScript\nbackend:  Python, Node.js, REST APIs\ndata:     SQL, NoSQL\ndevops:   Linux, Git, GitHub\nbase:     C, TCP/IP, networking'),
-  projects:()=>say('Quiet Hunter           (mobile app / PWA, Web Audio)\nPacket Loss Tracker    (full stack: Express + SQLite + auth)\nAttention Packet Loss  (frontend app)\nCSE421 Networking Labs\nC Practice Programs\n→ github.com/laminoir'),
+  whoami:()=>say('lamia chowdhury — aspiring full stack developer. computer science student.'),
+  about:()=>say('I want to build whole products, not just one layer.\nI learn by building: a 3D game, a banking system,\na mobile app and a full-stack API so far.'),
+  skills:()=>say('frontend: HTML, CSS, JavaScript\nbackend:  Node.js, Express, REST APIs\ndata:     SQL, SQLite\ndevops:   Git, GitHub, GitHub Pages\nworkflow: Claude Code'),
+  projects:()=>say('Quiet Hunter           (mobile app / PWA, Web Audio)\nPacket Loss Tracker    (full stack: Express + SQLite + auth)\nAttention Packet Loss  (frontend app)\nSkyDrift               (3D fighter-jet game)\nBanking System         (account / transaction logic)\n→ github.com/laminoir'),
   contact:()=>say('github.com/laminoir','ok'),
   hire:()=>say('200 OK — Lamia is available for full stack developer roles.\ngithub.com/laminoir','ok'),
   ls:()=>say('about  skills  projects  contact  secrets.txt'),
@@ -95,8 +95,8 @@ const cmds={
 os:     human 2.0
 kernel: curiosity
 shell:  zsh
-langs:  C, Python
-uptime: since CSE421
+langs:  JavaScript
+stack:  Node, Express, SQLite
 status: open to opportunities`),
   async ping(h){
     if(!h)return say('usage: ping <host>','err');
