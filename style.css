@@ -1,0 +1,29 @@
+:root{--bg:#fafaf7;--fg:#1c1c1a;--muted:#6a6a64;--card:#fff;--line:#e6e4dc;--accent:#c2410c}
+[data-theme=dark]{--bg:#141412;--fg:#f1efe8;--muted:#9a9890;--card:#1d1d1a;--line:#2e2e2a;--accent:#fb923c}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 system-ui,-apple-system,Segoe UI,sans-serif}
+a{color:var(--accent)}
+.nav{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:14px 6vw;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:5}
+.logo{font-weight:700;font-size:1.2rem;text-decoration:none;color:var(--fg)}.logo span{color:var(--accent)}
+nav a{margin-left:20px;text-decoration:none;color:var(--muted);font-size:.95rem}
+nav a:hover{color:var(--fg)}
+#theme{margin-left:18px;background:none;border:1px solid var(--line);color:var(--fg);border-radius:8px;padding:2px 9px;cursor:pointer}
+main{max-width:860px;margin:0 auto;padding:0 6vw}
+section{padding:64px 0 24px}
+.hero{padding-top:110px}
+.eyebrow{color:var(--accent);font-weight:600;margin:0}
+h1{font-size:clamp(2.6rem,8vw,4.5rem);line-height:1.05;margin:.2em 0}
+h2{font-size:1.7rem;margin:0 0 .6em}
+.lead{font-size:1.25rem;color:var(--muted);max-width:34em}
+.cta{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:10px 20px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--fg);font-weight:600}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.chips{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.chips li{padding:6px 16px;border:1px solid var(--line);border-radius:99px;background:var(--card)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;transition:transform .15s}
+.card:hover{transform:translateY(-3px)}
+.card h3{margin:0 0 .4em}.card p{color:var(--muted);margin:0 0 .8em}
+footer{text-align:center;color:var(--muted);padding:60px 0 40px;font-size:.9rem}
+@media(max-width:560px){nav a:not(#theme){margin-left:12px}}
