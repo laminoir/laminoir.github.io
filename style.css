@@ -50,3 +50,13 @@ footer{position:relative;z-index:2;text-align:center;color:var(--dim);font-size:
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .role{font-size:clamp(1rem,2.6vw,1.5rem);letter-spacing:.35em;color:var(--m);margin:0 0 14px;font-weight:700}
 .tile::before{font-size:.62rem;letter-spacing:.1em}
+
+.swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:18px 0 6px}
+.swatches button{background:var(--c);border:1px solid var(--line);border-radius:10px;padding:26px 12px 12px;text-align:left;cursor:pointer;font:inherit;color:var(--fg);transition:.15s}
+.swatches button:hover{transform:translateY(-4px) rotate(-1deg);box-shadow:0 12px 30px -12px var(--c)}
+.swatches b{display:block}.swatches span{font-size:.75rem;opacity:.8}
+.note{color:var(--g);font-size:.8rem;min-height:1.4em;margin:0 0 6px}
+.big-type{font-size:3.2rem!important;line-height:1;background:linear-gradient(100deg,var(--fg),var(--g),var(--c));-webkit-background-clip:text;background-clip:text;color:transparent}
+.pktline{position:relative;height:26px;margin:6px 0 10px;border-bottom:2px dashed var(--line)}
+.pktline i{position:absolute;top:8px;left:0;width:12px;height:12px;border-radius:50%;background:var(--g);box-shadow:0 0 14px var(--g);animation:pkt 3s linear infinite}
+@keyframes pkt{0%{left:0;background:var(--g);box-shadow:0 0 14px var(--g)}70%{left:calc(100% - 12px);background:var(--g)}71%{background:var(--m);box-shadow:0 0 14px var(--m)}100%{left:calc(100% - 12px);opacity:0;background:var(--m)}}
