@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Attention Packet Loss</title>
+<style>
+:root{--bg:#070b12;--p:#0d1420;--l:#1c2a3d;--fg:#d7e3f4;--d:#6f86a3;--g:#7dffb2;--m:#ff5cc8;--c:#5cd6ff;--y:#ffd166}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 ui-monospace,Menlo,Consolas,monospace;padding:6vw 5vw 60px;max-width:900px;margin:auto}
+a{color:var(--c)}h1{font-size:clamp(1.8rem,6vw,3rem);margin:.1em 0;letter-spacing:-.02em}
+.sub{color:var(--d)}
+.btns{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:22px 0}
+button{font:inherit;background:var(--p);color:var(--fg);border:1px solid var(--l);border-radius:10px;padding:12px;cursor:pointer;text-align:left;transition:.15s}
+button:hover{transform:translateY(-3px)}button b{display:block;color:var(--col)}button span{color:var(--d);font-size:.8rem}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;color:var(--d);font-size:.9rem}
+input[type=range]{accent-color:var(--g)}
+.tl{display:flex;flex-wrap:wrap;gap:3px;background:var(--p);border:1px solid var(--l);border-radius:10px;padding:12px;min-height:64px;margin:18px 0}
+.pk{height:22px;border-radius:3px;background:var(--col);min-width:4px;opacity:.9}
+.pk.lost{background:repeating-linear-gradient(45deg,var(--m) 0 3px,#300 3px 6px)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.s{background:var(--p);border:1px solid var(--l);border-radius:10px;padding:14px}.s i{font-style:normal;color:var(--d);font-size:.75rem;display:block}.s b{font-size:1.7rem}
+.diag{margin:22px 0;padding:16px;border-left:4px solid var(--g);background:var(--p);border-radius:0 10px 10px 0}
+.tools{display:flex;gap:10px;flex-wrap:wrap}.tools button{padding:9px 16px}
+pre{white-space:pre-wrap;background:#04070c;border:1px solid var(--l);border-radius:10px;padding:14px;color:var(--g);display:none}
+</style></head><body>
+<a href="../">← portfolio</a>
+<h1>Attention Packet Loss</h1>
+<p class="sub">Your day is a network link. Log what used it. Every switch away from deep work drops packets. Playful estimate, not science. Data never leaves this tab.</p>
+<div class="row"><label for="mins">Minutes per log:</label><input id="mins" type="range" min="5" max="120" step="5" value="15"><b id="mv">15</b></div>
+<div class="btns" id="btns"></div>
+<div class="tl" id="tl"></div>
+<div class="stats">
+ <div class="s"><i>TOTAL LOGGED</i><b id="tot">0m</b></div>
+ <div class="s"><i>GOODPUT (deep work)</i><b id="gp" style="color:var(--g)">0%</b></div>
+ <div class="s"><i>PACKET LOSS (switch cost)</i><b id="pl" style="color:var(--m)">0%</b></div>
+ <div class="s"><i>CONTEXT SWITCHES</i><b id="sw">0</b></div>
+</div>
+<div class="diag" id="diag">Log your first packet to get a diagnosis.</div>
+<div class="tools"><button id="undo">undo</button><button id="reset">reset day</button><button id="share">make report</button></div>
+<pre id="rep"></pre>
+<script>
+const T={deep:['Deep work','focused, uninterrupted','#7dffb2',1],shallow:['Shallow work','email, admin','#5cd6ff',0],scroll:['Doomscroll','feeds, shorts','#ff5cc8',0],ping:['Notification ping','a buzz, a glance','#ffd166',0],ai:['AI chat','prompting &amp; waiting','#c4a1ff',0],meet:['Meeting','calls, standups','#ff9f5c',0]};
+let log=JSON.parse(localStorage.getItem('apl')||'[]');const $=s=>document.querySelector(s);
+const SWITCH_COST=5; // assumed minutes lost refocusing after leaving deep work
+$('#mins').oninput=e=>$('#mv').textContent=e.target.value;
+$('#btns').innerHTML=Object.entries(T).map(([k,v])=>`<button data-k="${k}" style="--col:${v[2]}"><b>${v[0]}</b><span>${v[1]}</span></button>`).join('');
+$('#btns').onclick=e=>{const b=e.target.closest('button');if(!b)return;log.push({k:b.dataset.k,m:+$('#mins').value});save()};
+$('#undo').onclick=()=>{log.pop();save()};$('#reset').onclick=()=>{log=[];save()};
+function calc(){let tot=0,deep=0,sw=0,lostMins=0;
+  log.forEach((p,i)=>{tot+=p.m;if(T[p.k][3])deep+=p.m;
+    const prev=log[i-1];if(prev&&T[prev.k][3]&&!T[p.k][3]){sw++;lostMins+=SWITCH_COST}});
+  const lost=Math.min(lostMins,deep);
+  return{tot,deep,sw,lost,gp:tot?Math.max(0,deep-lost)/tot:0,pl:tot?lost/tot:0}}
+function diagnose(c){
+  if(!c.tot)return['Log your first packet to get a diagnosis.','var(--g)'];
+  if(c.gp>.5&&c.sw<3)return['LINK HEALTHY — high goodput, low jitter. Protect this schedule.','var(--g)'];
+  if(c.pl>.15)return['PACKET LOSS DETECTED — frequent switches are fragmenting your deep work. Batch your pings and retransmit later.','var(--m)'];
+  if(c.gp<.2)return['CONGESTION — the link is saturated with low-value traffic. Try rate-limiting feeds and AI tab-hopping.','var(--y)'];
+  return['DEGRADED THROUGHPUT — usable, but one longer uninterrupted block would raise goodput noticeably.','var(--c)'];}
+function render(){const c=calc();
+  $('#tl').innerHTML=log.length?log.map((p,i)=>{const prev=log[i-1];const lost=prev&&T[prev.k][3]&&!T[p.k][3];
+    return`<div class="pk ${lost?'lost':''}" style="--col:${T[p.k][2]};width:${p.m*1.4}px" title="${T[p.k][0]} ${p.m}m${lost?' (switch: packet loss)':''}"></div>`}).join(''):'<span class="sub">no packets yet</span>';
+  $('#tot').textContent=c.tot+'m';$('#gp').textContent=Math.round(c.gp*100)+'%';$('#pl').textContent=Math.round(c.pl*100)+'%';$('#sw').textContent=c.sw;
+  const[d,col]=diagnose(c);$('#diag').textContent=d;$('#diag').style.borderColor=col;}
+function save(){localStorage.setItem('apl',JSON.stringify(log));render()}
+$('#share').onclick=()=>{const c=calc(),[d]=diagnose(c);const r=$('#rep');r.style.display='block';
+  r.textContent=`ATTENTION REPORT\nlogged: ${c.tot}m | goodput: ${Math.round(c.gp*100)}% | loss: ${Math.round(c.pl*100)}% | switches: ${c.sw}\n${d}\n(assumes ${SWITCH_COST}m refocus cost per switch)`;};
+render();
+</script></body></html>
