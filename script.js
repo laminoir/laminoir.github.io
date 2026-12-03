@@ -15,7 +15,7 @@ function scramble(){
 scramble();nameEl.addEventListener('mouseenter',scramble);
 
 /* ---------- typed tagline ---------- */
-const lines=['computer science student.','writes C. reads packets.','builds things that blink.','currently: open to internships.'];
+const lines=['I build the whole request: UI to database.','frontend ↔ API ↔ data, end to end.','I read packets, so I debug the network too.','currently: open to full stack roles.'];
 let li=0,ci=0,del=false;
 (function tick(){
   const s=lines[li];$('#typed').textContent=s.slice(0,ci);
@@ -74,14 +74,15 @@ const cmds={
   contact     get in touch
   ping <host> try: ping lamia
   traceroute  path to my GitHub
-  neofetch    system info
+  hire        the important one\n  neofetch    system info
   theme       cycle accent colour
   clear       wipe the screen`),
-  whoami:()=>say('lamia chowdhury — cs student, c programmer, network nerd.'),
-  about:()=>say('I learn by building. Coursework: C, data structures, computer networks (CSE421).\nI like knowing how things work underneath: sockets, shells, signals.'),
-  skills:()=>say('C · Python · TCP/UDP · Routing · Arduino · Linux/zsh · Git'),
-  projects:()=>say('10.4.21.0/24   CSE421 Networking Labs\n10.0.0.0/8     C Practice Programs\n192.168.1.0/24 Arduino Experiments\n→ github.com/laminoir'),
+  whoami:()=>say('lamia chowdhury — aspiring full stack developer. cs student, network nerd.'),
+  about:()=>say('I want to build whole products, not just one layer.\nMy edge: a networking and C foundation, so I know what happens\nbetween the browser and the database.'),
+  skills:()=>say('frontend: HTML, CSS, JavaScript\nbackend:  Python, Node.js, REST APIs\ndata:     SQL, NoSQL\ndevops:   Linux, Git, GitHub\nbase:     C, TCP/IP, networking'),
+  projects:()=>say('Attention Packet Loss  (live, frontend app)\nFull-stack app          (in progress)\nCSE421 Networking Labs\nC Practice Programs\n→ github.com/laminoir'),
   contact:()=>say('github.com/laminoir','ok'),
+  hire:()=>say('200 OK — Lamia is available for full stack developer roles.\ngithub.com/laminoir','ok'),
   ls:()=>say('about  skills  projects  contact  secrets.txt'),
   cat:a=>say(a==='secrets.txt'?'there are no secrets. only unclosed file descriptors.':a?`cat: ${a}: try "about", "skills"...`:'cat: missing file','err'),
   sudo:()=>say('lamia is not in the sudoers file. this incident will be reported.','err'),
