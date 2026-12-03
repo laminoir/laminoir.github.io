@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#070b12"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon.svg">
+<title>Quiet Hunter</title>
+<style>
+:root{--bg:#070b12;--p:#0d1420;--l:#1c2a3d;--fg:#d7e3f4;--d:#6f86a3;--g:#7dffb2;--m:#ff5cc8;--c:#5cd6ff;--y:#ffd166}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 ui-monospace,Menlo,Consolas,monospace;min-height:100dvh;padding:env(safe-area-inset-top) 18px calc(84px + env(safe-area-inset-bottom));max-width:520px;margin:auto}
+h1{font-size:1.3rem;margin:18px 0 2px}.sub{color:var(--d);font-size:.8rem;margin:0}
+.tab{display:none}.tab.on{display:block}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:rgba(13,20,32,.92);backdrop-filter:blur(10px);border-top:1px solid var(--l);padding-bottom:env(safe-area-inset-bottom);max-width:520px;margin:auto}
+nav button{flex:1;background:none;border:0;color:var(--d);font:inherit;font-size:.75rem;padding:12px 0}nav button.on{color:var(--g)}
+.dial{position:relative;display:grid;place-items:center;margin:14px auto;width:min(78vw,320px);aspect-ratio:1}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+.read{position:relative;text-align:center}.read b{font-size:3.4rem;display:block;line-height:1}.read span{color:var(--d);font-size:.8rem}
+.lbl{text-align:center;font-size:1.05rem;min-height:1.6em}
+button.big{width:100%;font:inherit;font-size:1rem;padding:15px;border-radius:14px;border:1px solid var(--g);background:rgba(125,255,178,.08);color:var(--g);margin-top:12px}
+button.big.alt{border-color:var(--l);color:var(--fg);background:var(--p)}
+.card{background:var(--p);border:1px solid var(--l);border-radius:12px;padding:14px;margin:10px 0}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.chips{display:flex;gap:8px;margin:10px 0}.chips button{flex:1;padding:11px;border-radius:10px;border:1px solid var(--l);background:var(--p);color:var(--fg);font:inherit}.chips button.on{border-color:var(--c);color:var(--c)}
+input{width:100%;font:inherit;padding:12px;border-radius:10px;border:1px solid var(--l);background:var(--p);color:var(--fg);margin-top:8px}
+.bar{height:8px;background:var(--l);border-radius:4px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--g);transition:width .3s}
+.q{font-size:1.4rem}.del{background:none;border:0;color:var(--m);font:inherit}
+.big-num{font-size:2.6rem;text-align:center;margin:6px 0}
+.note{color:var(--d);font-size:.72rem}
+</style></head><body>
+<header><h1>Quiet Hunter</h1><p class="sub">find silence. keep it. on-device only, nothing recorded.</p></header>
+
+<section class="tab on" id="t-scan">
+  <div class="dial"><canvas id="cv"></canvas><div class="read"><b id="db">--</b><span>relative dB</span></div></div>
+  <div class="lbl" id="lbl">Tap start to listen</div>
+  <button class="big" id="go">start listening</button>
+  <input id="spotName" placeholder="name this spot (e.g. library 2nd floor)" maxlength="40">
+  <button class="big alt" id="save">sample 5s &amp; save this spot</button>
+  <p class="note" id="saveMsg"></p>
+</section>
+
+<section class="tab" id="t-spots">
+  <p class="sub">Your quietest places, ranked.</p><div id="spots"></div>
+</section>
+
+<section class="tab" id="t-chal">
+  <p class="sub">Stay in silence. If it gets loud for 3 seconds, the run breaks.</p>
+  <div class="chips" id="mins"><button data-m="1">1 min</button><button data-m="5" class="on">5 min</button><button data-m="10">10 min</button></div>
+  <div class="card"><div class="row"><span>limit</span><b id="limV">45</b></div><input type="range" id="lim" min="25" max="70" value="45" style="padding:0"></div>
+  <div class="big-num" id="clock">05:00</div><div class="bar"><i id="prog" style="width:0"></i></div>
+  <button class="big" id="run">start challenge</button>
+  <p class="lbl" id="cmsg"></p>
+  <div class="card row"><span>completed</span><b id="wins">0</b></div>
+</section>
+
+<nav><button data-t="scan" class="on">◉ scan</button><button data-t="spots">★ spots</button><button data-t="chal">◔ challenge</button></nav>
+
+<script>
+const $=s=>document.querySelector(s);
+const store={get:(k,d)=>JSON.parse(localStorage.getItem('qh_'+k)||JSON.stringify(d)),set:(k,v)=>localStorage.setItem('qh_'+k,JSON.stringify(v))};
+let ctx,an,buf,stream,level=0,listening=false;
+// tabs
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button,.tab').forEach(e=>e.classList.remove('on'));b.classList.add('on');$('#t-'+b.dataset.t).classList.add('on');if(b.dataset.t==='spots')renderSpots()});
+// audio. Level = 20*log10(rms)+90, clamped 0-100: a RELATIVE scale, not calibrated SPL.
+async function listen(){
+  if(listening){stop();return}
+  try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})}
+  catch(e){$('#lbl').textContent='Microphone blocked. Allow it in browser settings.';return}
+  ctx=new (window.AudioContext||window.webkitAudioContext)();await ctx.resume();
+  an=ctx.createAnalyser();an.fftSize=2048;ctx.createMediaStreamSource(stream).connect(an);buf=new Float32Array(an.fftSize);
+  listening=true;$('#go').textContent='stop listening';loop()}
+function stop(){listening=false;stream&&stream.getTracks().forEach(t=>t.stop());ctx&&ctx.close();$('#go').textContent='start listening';$('#db').textContent='--';$('#lbl').textContent='Tap start to listen'}
+$('#go').onclick=listen;
+const word=l=>l<30?['Library silence','var(--g)']:l<42?['Very quiet','var(--g)']:l<55?['Calm','var(--c)']:l<68?['Busy','var(--y)']:['Loud','var(--m)'];
+function measure(){an.getFloatTimeDomainData(buf);let s=0;for(const v of buf)s+=v*v;const rms=Math.sqrt(s/buf.length)||1e-6;return Math.max(0,Math.min(100,20*Math.log10(rms)+90))}
+const cv=$('#cv'),c2=cv.getContext('2d');let smooth=0;
+function draw(l){const r=cv.width=cv.height=cv.clientWidth*devicePixelRatio,m=r/2;c2.clearRect(0,0,r,r);
+  const [,col]=word(l);const colv=getComputedStyle(document.body).getPropertyValue(col.slice(4,-1))||'#7dffb2';
+  for(let i=0;i<3;i++){c2.beginPath();c2.arc(m,m,m*(.3+i*.22)+(l/100)*m*.22*(i+1),0,7);c2.strokeStyle=colv;c2.globalAlpha=.8-i*.25;c2.lineWidth=4*devicePixelRatio;c2.stroke()}c2.globalAlpha=1}
+let lastLoud=0;
+function loop(){if(!listening)return;level=measure();smooth+=(level-smooth)*.2;
+  $('#db').textContent=Math.round(smooth);const[w]=word(smooth);$('#lbl').textContent=w;draw(smooth);
+  chalTick(smooth);requestAnimationFrame(loop)}
+// spots
+$('#save').onclick=async()=>{
+  const name=$('#spotName').value.trim();if(!name){$('#saveMsg').textContent='Give the spot a name first.';return}
+  if(!listening)await listen();if(!listening)return;
+  const xs=[];$('#save').disabled=true;
+  for(let i=5;i>0;i--){$('#saveMsg').textContent=`sampling… ${i}s`;await new Promise(r=>setTimeout(r,1000));xs.push(level)}
+  const avg=Math.round(xs.reduce((a,b)=>a+b)/xs.length);
+  const s=store.get('spots',[]);s.push({name,avg,t:Date.now()});store.set('spots',s);
+  $('#saveMsg').textContent=`Saved "${name}" at ${avg} dB.`;$('#spotName').value='';$('#save').disabled=false;navigator.vibrate&&navigator.vibrate(60)};
+function renderSpots(){const s=store.get('spots',[]).map((x,i)=>({...x,i})).sort((a,b)=>a.avg-b.avg);
+  $('#spots').innerHTML=s.length?s.map((x,r)=>`<div class="card row"><div><span class="q">${r===0?'🏆':'#'+(r+1)}</span> <b>${esc(x.name)}</b><div class="note">${new Date(x.t).toLocaleDateString()}</div></div><div><b style="color:${word(x.avg)[1]}">${x.avg} dB</b> <button class="del" data-i="${x.i}">✕</button></div></div>`).join(''):'<div class="card note">No spots yet. Go scan somewhere quiet.</div>'}
+const esc=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+$('#spots').onclick=e=>{const b=e.target.closest('.del');if(!b)return;const s=store.get('spots',[]);s.splice(+b.dataset.i,1);store.set('spots',s);renderSpots()};
+// challenge
+let chal=null,mins=5;$('#wins').textContent=store.get('wins',0);
+$('#mins').onclick=e=>{const b=e.target.closest('button');if(!b||chal)return;mins=+b.dataset.m;document.querySelectorAll('#mins button').forEach(x=>x.classList.toggle('on',x===b));$('#clock').textContent=String(mins).padStart(2,'0')+':00'};
+$('#lim').oninput=e=>$('#limV').textContent=e.target.value;
+$('#run').onclick=async()=>{
+  if(chal){endChal('Stopped.');return}
+  if(!listening)await listen();if(!listening)return;
+  chal={start:Date.now(),total:mins*60000,loud:0,last:Date.now()};$('#run').textContent='give up';$('#cmsg').textContent='Shhh…'};
+function endChal(m,win){chal=null;$('#run').textContent='start challenge';$('#cmsg').textContent=m;$('#prog').style.width='0';$('#clock').textContent=String(mins).padStart(2,'0')+':00';
+  if(win){store.set('wins',store.get('wins',0)+1);$('#wins').textContent=store.get('wins',0);navigator.vibrate&&navigator.vibrate([80,60,80])}}
+function chalTick(l){if(!chal)return;const now=Date.now(),dt=now-chal.last;chal.last=now;
+  chal.loud=l>+$('#lim').value?chal.loud+dt:Math.max(0,chal.loud-dt);
+  const left=chal.total-(now-chal.start);$('#prog').style.width=Math.min(100,(1-left/chal.total)*100)+'%';
+  const s=Math.max(0,Math.ceil(left/1000));$('#clock').textContent=String(s/60|0).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+  if(chal.loud>3000){endChal('Too loud. Run broken. Try again.');navigator.vibrate&&navigator.vibrate(300)}
+  else if(left<=0)endChal('Silence held. Challenge complete! ✓',true)}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>
