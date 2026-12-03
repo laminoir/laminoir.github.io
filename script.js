@@ -15,7 +15,7 @@ function scramble(){
 scramble();nameEl.addEventListener('mouseenter',scramble);
 
 /* ---------- typed tagline ---------- */
-const lines=['I build the whole request: UI to database.','frontend ↔ API ↔ data, end to end.','learning by shipping real projects.','currently: open to full stack roles.'];
+const lines=['CSE student at BRAC University.','AI & machine learning major.','frontend first, growing into full stack.','currently: open to opportunities.'];
 let li=0,ci=0,del=false;
 (function tick(){
   const s=lines[li];$('#typed').textContent=s.slice(0,ci);
@@ -77,12 +77,12 @@ const cmds={
   hire        the important one\n  neofetch    system info
   theme       cycle accent colour
   clear       wipe the screen`),
-  whoami:()=>say('lamia chowdhury — aspiring full stack developer. computer science student.'),
-  about:()=>say('I want to build whole products, not just one layer.\nI learn by building: a 3D game, a banking system,\na mobile app and a full-stack API so far.'),
-  skills:()=>say('frontend: HTML, CSS, JavaScript\nbackend:  Node.js, Express, REST APIs\ndata:     SQL, SQLite\ndevops:   Git, GitHub, GitHub Pages\nworkflow: Claude Code'),
-  projects:()=>say('Quiet Hunter           (mobile app / PWA, Web Audio)\nPacket Loss Tracker    (full stack: Express + SQLite + auth)\nAttention Packet Loss  (frontend app)\nSkyDrift               (3D fighter-jet game)\nBanking System         (account / transaction logic)\n→ github.com/laminoir'),
-  contact:()=>say('github.com/laminoir','ok'),
-  hire:()=>say('200 OK — Lamia is available for full stack developer roles.\ngithub.com/laminoir','ok'),
+  whoami:()=>say('lamia chowdhury — CSE student at BRAC University, frontend developer growing into full stack.'),
+  about:()=>say('BSc in CSE at BRAC University (2023-2026), major in AI & machine learning.\nI build responsive web apps and learn by shipping real projects:\na 3D flight sim, a banking system in assembly, and web apps.\nMember of BUCC and the BRAC Cultural Club.'),
+  skills:()=>say('frontend:  HTML, CSS, JavaScript, Bootstrap, React, Next.js\nbackend:   Node.js\ndata:      MySQL, MongoDB, MariaDB\nlanguages: JavaScript, Python, C, Assembly\ntools:     Git, GitHub, Replit, Claude Code'),
+  projects:()=>say('SkyDrift               (3D flight sim, OpenGL)\nBanking System         (assembly language)\nQuiet Hunter           (mobile web app / PWA)\nPacket Loss Tracker    (Express + SQLite full stack)\nAttention Packet Loss  (frontend app)\n→ github.com/laminoir'),
+  contact:()=>say('lamia.chowdhury0014@gmail.com\ngithub.com/laminoir','ok'),
+  hire:()=>say('200 OK — Lamia is available for frontend / full stack roles.\nlamia.chowdhury0014@gmail.com','ok'),
   ls:()=>say('about  skills  projects  contact  secrets.txt'),
   cat:a=>say(a==='secrets.txt'?'there are no secrets. only unclosed file descriptors.':a?`cat: ${a}: try "about", "skills"...`:'cat: missing file','err'),
   sudo:()=>say('lamia is not in the sudoers file. this incident will be reported.','err'),
@@ -92,11 +92,10 @@ const cmds={
     window._t=((window._t||0)+1)%3;document.documentElement.style.setProperty('--g',p[window._t][0]);document.documentElement.style.setProperty('--m',p[window._t][1]);say('accent updated.','ok')},
   neofetch:()=>say(`visitor@lamia
 -------------
-os:     human 2.0
-kernel: curiosity
-shell:  zsh
-langs:  JavaScript
-stack:  Node, Express, SQLite
+uni:    BRAC University (BSc CSE)
+major:  AI & machine learning
+langs:  JavaScript, Python, C, Assembly
+stack:  HTML, CSS, JS, React, Node
 status: open to opportunities`),
   async ping(h){
     if(!h)return say('usage: ping <host>','err');

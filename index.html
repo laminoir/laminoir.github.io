@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lamia Chowdhury — Full Stack Developer</title>
-<meta name="description" content="Lamia Chowdhury, full stack developer: from the browser to the database and every packet in between.">
+<title>Lamia Chowdhury — Frontend &amp; Full Stack Developer</title>
+<meta name="description" content="Lamia Chowdhury: CSE student at BRAC University (AI &amp; ML major) building responsive web apps, growing into full stack.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -14,7 +14,7 @@
 <header class="bar">
   <span class="rec"><i></i>CAPTURING</span>
   <nav>
-    <a href="#f1">01 hello</a><a href="#f2">02 full stack</a><a href="#f3">03 projects</a><a href="#f4">04 shell</a><a href="#f5">05 connect</a>
+    <a href="#f1">01 hello</a><a href="#f2">02 about</a><a href="#f3">03 projects</a><a href="#f4">04 shell</a><a href="#f5">05 connect</a>
   </nav>
   <span id="clock" class="clock">--:--:--</span>
 </header>
@@ -23,27 +23,32 @@
   <section class="hero" id="f1">
     <p class="meta">Frame 1 · src=<b>lamia</b> dst=<b>you</b> proto=<b>HELLO/1.0</b></p>
     <h1 id="name" data-text="LAMIA CHOWDHURY">LAMIA CHOWDHURY</h1>
-    <p class="role">FULL STACK DEVELOPER</p>
+    <p class="role">FRONTEND → FULL STACK DEVELOPER</p>
     <p class="type"><span id="typed"></span><span class="caret">▍</span></p>
     <p class="hint">move your mouse — the network follows. <a href="#f4">or open the shell ↓</a></p>
   </section>
 
   <section id="f2">
-    <h2><em>02</em> The full stack, request to response</h2>
-    <p class="sub">I like following one request all the way down. Here is every layer I work on.</p>
+    <h2><em>02</em> About &amp; stack</h2>
+    <p class="sub">CSE student at BRAC University, majoring in Artificial Intelligence and Machine Learning. I build responsive, user-focused web apps and I'm growing into full stack.</p>
     <div class="grid stack">
-      <div class="tile" data-lvl="FRONTEND"><b>HTML · CSS · JavaScript</b><span>interfaces that feel alive, accessible and responsive</span></div>
-      <div class="tile" data-lvl="BACKEND"><b>Node.js · Express</b><span>APIs, auth and business logic</span></div>
-      <div class="tile" data-lvl="DATA"><b>SQL · SQLite</b><span>schemas and queries</span></div>
-      <div class="tile" data-lvl="API"><b>REST · HTTP · JSON</b><span>contracts that frontends can trust</span></div>
-      <div class="tile" data-lvl="WORKFLOW"><b>Built with Claude Code</b><span>AI-assisted: I direct, review and ship</span></div>
-      <div class="tile" data-lvl="DEVOPS"><b>Git · GitHub · Pages</b><span>version control and shipping</span></div>
+      <div class="tile" data-lvl="FRONTEND"><b>HTML · CSS · JavaScript</b><span>Bootstrap, React, Next.js</span></div>
+      <div class="tile" data-lvl="BACKEND"><b>Node.js</b><span>server-side JavaScript</span></div>
+      <div class="tile" data-lvl="DATA"><b>MySQL · MongoDB · MariaDB</b><span>relational and document stores</span></div>
+      <div class="tile" data-lvl="LANGUAGES"><b>JavaScript · Python · C · Assembly</b><span>from the browser down to the machine</span></div>
+      <div class="tile" data-lvl="TOOLS"><b>Git · GitHub · Replit</b><span>plus Claude Code for AI-assisted builds</span></div>
+      <div class="tile" data-lvl="DESIGN"><b>Illustrator · Photoshop · Tinkercad</b><span>visual and 3D design</span></div>
+    </div>
+    <div class="grid stack">
+      <div class="tile" data-lvl="EDUCATION"><b>BSc in CSE, BRAC University</b><span>2023 to 2026 (running), Dhaka</span></div>
+      <div class="tile" data-lvl="CERTIFICATE"><b>Web Development</b><span>2024</span></div>
+      <div class="tile" data-lvl="COMMUNITY"><b>BUCC &amp; BRAC Cultural Club</b><span>member of the Computer Club and Cultural Club</span></div>
     </div>
   </section>
 
   <section id="f3">
     <h2><em>03</em> Projects</h2>
-    <p class="sub">Click a project to open it. Each one is routed by the layer it exercises.</p>
+    <p class="sub">Click a project to open it.</p>
     <div class="routes">
       <details>
         <summary><code>172.16.0.0/12</code><strong>Attention Packet Loss ★ live</strong><span class="ttl">ttl=255</span></summary>
@@ -60,14 +65,14 @@
         <p>Full-stack app: Express REST API, SQLite database, token authentication (scrypt-hashed passwords), input validation and integration tests, with a vanilla JS frontend.</p>
         <a href="https://github.com/laminoir/packet-loss-tracker">source → github.com/laminoir/packet-loss-tracker</a>
       </details>
-      <details>
-        <summary><code>10.5.0.0/16</code><strong>SkyDrift</strong><span class="ttl">ttl=64</span></summary>
-        <p>A 3D fighter-jet game: fight enemy planes with guns and missiles, survive stronger waves. Includes enemy AI, multiple camera views, a 3D environment, HUD and cheat modes.</p>
+      <details open>
+        <summary><code>10.5.0.0/16</code><strong>SkyDrift: 3D combat flight simulator (OpenGL)</strong><span class="ttl">ttl=64</span></summary>
+        <p>Fly a fighter jet in 3D and fight enemy planes. Pitch, roll, yaw and speed controls; enemy waves that get stronger; a shield-then-hull health system; machine guns and limited homing missiles; enemy AI that chases, attacks and evades; third-person and cockpit cameras; a HUD with speed, altitude, health, missiles, wave, score and radar.</p>
         <a href="https://github.com/laminoir/3D-game-sky-drift">source → github.com/laminoir/3D-game-sky-drift</a>
       </details>
       <details>
-        <summary><code>10.6.0.0/16</code><strong>Banking System</strong><span class="ttl">ttl=64</span></summary>
-        <p>Account creation, login with 3 attempts before lockout, deposits, withdrawals, transaction history and a daily withdrawal limit.</p>
+        <summary><code>10.6.0.0/16</code><strong>Banking System in Assembly language</strong><span class="ttl">ttl=64</span></summary>
+        <p>Account creation, login with 3 attempts before the account locks, deposits, withdrawals, transaction history and a daily withdrawal limit, all written in assembly.</p>
         <a href="https://github.com/laminoir/Banking-System">source → github.com/laminoir/Banking-System</a>
       </details>
     </div>
@@ -85,8 +90,9 @@
 
   <section id="f5">
     <h2><em>05</em> Connect</h2>
-    <a class="big" href="https://github.com/laminoir">github.com/laminoir <span>→</span></a>
-    <p class="sub">Looking for a full stack developer role. Let's build something.</p>
+    <a class="big" href="mailto:lamia.chowdhury0014@gmail.com">lamia.chowdhury0014@gmail.com <span>→</span></a>
+    <p><a href="https://github.com/laminoir">github.com/laminoir</a></p>
+    <p class="sub">Looking for a frontend or full stack developer role. Let's build something.</p>
   </section>
 </main>
 
