@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Focus Guard: real-time face detection</title>
+<style>
+:root{--bg:#070b12;--p:#0d1420;--l:#1c2a3d;--fg:#d7e3f4;--d:#6f86a3;--g:#7dffb2;--m:#ff5cc8;--c:#5cd6ff;--y:#ffd166}
+*{box-sizing:border-box}
+body{margin:auto;background:var(--bg);color:var(--fg);font:16px/1.6 ui-monospace,Menlo,Consolas,monospace;padding:6vw 5vw 60px;max-width:900px}
+a{color:var(--c)}h1{font-size:clamp(1.8rem,6vw,3rem);margin:.1em 0;letter-spacing:-.02em}
+.sub{color:var(--d)}
+.stage{position:relative;background:#04070c;border:1px solid var(--l);border-radius:12px;overflow:hidden;margin:18px 0;aspect-ratio:4/3;display:grid;place-items:center}
+.stage video,.stage canvas,.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.stage.mirror video,.stage.mirror canvas{transform:scaleX(-1)}
+.msg{position:relative;color:var(--d);text-align:center;padding:20px}
+.badge{position:absolute;top:10px;left:10px;z-index:3;background:#000a;border:1px solid var(--l);border-radius:8px;padding:4px 10px;font-size:.85rem}
+.badge.away{border-color:var(--m);color:var(--m)}.badge.ok{border-color:var(--g);color:var(--g)}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+button,label.btn{font:inherit;background:var(--p);color:var(--fg);border:1px solid var(--l);border-radius:10px;padding:10px 16px;cursor:pointer;transition:.15s}
+button:hover,label.btn:hover{transform:translateY(-2px)}button:disabled{opacity:.4;cursor:default;transform:none}
+button.go{border-color:var(--g);color:var(--g)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;color:var(--d);font-size:.9rem;margin:8px 0}
+input[type=range]{accent-color:var(--g)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:14px}
+.s{background:var(--p);border:1px solid var(--l);border-radius:10px;padding:14px}.s i{font-style:normal;color:var(--d);font-size:.72rem;display:block}.s b{font-size:1.6rem}
+.note{margin-top:22px;padding:14px;border-left:4px solid var(--c);background:var(--p);border-radius:0 10px 10px 0;color:var(--d);font-size:.9rem}
+input[type=file]{display:none}
+</style></head><body>
+<a href="../">← portfolio</a>
+<h1>Focus Guard</h1>
+<p class="sub">Real-time face detection in your browser. It watches whether you are at your desk and tracks your focus time. Everything runs on your device. No video is uploaded or stored.</p>
+
+<div class="stage mirror" id="stage">
+  <div class="msg" id="msg">Press <b>Start camera</b> and allow access.<br>Or use <b>Try a photo</b> if you have no camera.</div>
+  <video id="vid" playsinline muted hidden></video>
+  <img id="img" hidden alt="">
+  <canvas id="cv"></canvas>
+  <div class="badge" id="badge" hidden></div>
+</div>
+
+<div class="tools">
+  <button class="go" id="start">Start camera</button>
+  <button id="stop" disabled>Stop</button>
+  <label class="btn" for="file">Try a photo</label><input type="file" id="file" accept="image/*">
+  <button id="reset" disabled>Reset session</button>
+</div>
+<div class="row"><label for="gap">Alert me after</label><input id="gap" type="range" min="3" max="60" value="10"><b id="gv">10</b>s away
+  <label><input type="checkbox" id="snd" checked> beep</label></div>
+
+<div class="stats">
+  <div class="s"><i>FACES NOW</i><b id="fc">0</b></div>
+  <div class="s"><i>FOCUSED TIME</i><b id="pt" style="color:var(--g)">0:00</b></div>
+  <div class="s"><i>AWAY TIME</i><b id="at" style="color:var(--m)">0:00</b></div>
+  <div class="s"><i>FOCUS %</i><b id="fp">0%</b></div>
+  <div class="s"><i>TIMES YOU LEFT</i><b id="ev">0</b></div>
+  <div class="s"><i>SPEED</i><b id="fps">0</b><i>frames per second</i></div>
+</div>
+
+<div class="note"><b>How it works.</b> A small neural network (BlazeFace, via MediaPipe Tasks) runs in WebAssembly on your device. Each video frame is scanned for faces, boxes are drawn on a canvas, and a timer counts the seconds when no face is seen. It detects faces. It does not identify who they are.</div>
+
+<script type="module">
+import {FaceDetector,FilesetResolver} from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs";
+const $=s=>document.querySelector(s);
+const vid=$('#vid'),cv=$('#cv'),ctx=cv.getContext('2d'),img=$('#img'),msg=$('#msg'),badge=$('#badge'),stage=$('#stage');
+let det=null,detImg=null,vision=null,stream=null,raf=0,running=false;
+let S={present:0,away:0,events:0,last:0,lostFor:0,alerted:false,wasPresent:null};
+const MODEL="https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite";
+
+async function load(mode){
+  if(!vision) vision=await FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm");
+  return FaceDetector.createFromOptions(vision,{baseOptions:{modelAssetPath:MODEL},runningMode:mode,minDetectionConfidence:.5});
+}
+const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+function beep(){ if(!$('#snd').checked) return; try{const a=new (window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.frequency.value=660;g.gain.value=.08;o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+.25);}catch(e){} }
+function draw(faces,w,h,mirrorText){
+  cv.width=w;cv.height=h;ctx.clearRect(0,0,w,h);
+  ctx.lineWidth=Math.max(2,w/320);ctx.font=Math.max(14,w/45)+'px monospace';
+  for(const f of faces){
+    const b=f.boundingBox,sc=Math.round((f.categories[0]?.score||0)*100);
+    ctx.strokeStyle='#7dffb2';ctx.strokeRect(b.originX,b.originY,b.width,b.height);
+    for(const k of f.keypoints||[]){ctx.fillStyle='#ff5cc8';ctx.beginPath();ctx.arc(k.x*w,k.y*h,Math.max(2,w/200),0,7);ctx.fill();}
+    // text is drawn un-mirrored so it stays readable when the canvas is flipped by CSS
+    ctx.save();ctx.fillStyle='#7dffb2';
+    if(mirrorText){ctx.translate(b.originX+b.width,b.originY-6);ctx.scale(-1,1);ctx.fillText('face '+sc+'%',0,0);}
+    else ctx.fillText('face '+sc+'%',b.originX,b.originY-6);
+    ctx.restore();
+  }
+}
+function ui(){
+  $('#pt').textContent=fmt(S.present);$('#at').textContent=fmt(S.away);
+  const t=S.present+S.away;$('#fp').textContent=t?Math.round(S.present/t*100)+'%':'0%';$('#ev').textContent=S.events;
+}
+let fN=0,fT=performance.now();
+function loop(){
+  if(!running) return;
+  if(vid.readyState>=2){
+    const now=performance.now(),dt=S.last?(now-S.last)/1000:0;S.last=now;
+    const r=det.detectForVideo(vid,now),faces=r.detections||[];
+    draw(faces,vid.videoWidth,vid.videoHeight,true);
+    $('#fc').textContent=faces.length;
+    if(faces.length){
+      S.present+=dt;S.lostFor=0;S.alerted=false;
+      badge.className='badge ok';badge.textContent='● at desk';
+      S.wasPresent=true;
+    }else{
+      S.away+=dt;S.lostFor+=dt;
+      badge.className='badge away';badge.textContent='○ away '+Math.floor(S.lostFor)+'s';
+      if(S.wasPresent){S.events++;S.wasPresent=false;}
+      if(S.lostFor>=+$('#gap').value&&!S.alerted){S.alerted=true;beep();}
+    }
+    ui();
+    if(++fN>=15){$('#fps').textContent=Math.round(fN*1000/(performance.now()-fT));fN=0;fT=performance.now();}
+  }
+  raf=requestAnimationFrame(loop);
+}
+$('#start').onclick=async()=>{
+  $('#start').disabled=true;msg.textContent='Loading the face model…';
+  try{
+    if(!det) det=await load('VIDEO');
+    msg.textContent='Asking for camera…';
+    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:640},height:{ideal:480}},audio:false});
+    vid.srcObject=stream;await vid.play();
+    img.hidden=true;vid.hidden=false;msg.hidden=true;badge.hidden=false;stage.classList.add('mirror');
+    S.last=0;S.lostFor=0;S.wasPresent=null;running=true;$('#stop').disabled=false;$('#reset').disabled=false;loop();
+  }catch(e){
+    msg.hidden=false;
+    msg.innerHTML=(e&&e.name==='NotAllowedError')?'Camera access was blocked. Allow it in your browser, then press Start camera again.':(e&&e.name==='NotFoundError')?'No camera found. Try <b>Try a photo</b> instead.':'Could not start: '+(e&&e.message||e);
+    $('#start').disabled=false;
+  }
+};
+function stopCam(){running=false;cancelAnimationFrame(raf);if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;vid.hidden=true;badge.hidden=true;$('#start').disabled=false;$('#stop').disabled=true;}
+$('#stop').onclick=()=>{stopCam();msg.hidden=false;msg.textContent='Camera stopped. Your session totals are kept below.';ctx.clearRect(0,0,cv.width,cv.height);};
+$('#reset').onclick=()=>{S={present:0,away:0,events:0,last:0,lostFor:0,alerted:false,wasPresent:null};ui();};
+$('#gap').oninput=e=>$('#gv').textContent=e.target.value;
+$('#file').onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;stopCam();
+  msg.hidden=false;msg.textContent='Loading the face model…';
+  try{
+    if(!detImg) detImg=await load('IMAGE');
+    img.src=URL.createObjectURL(f);await img.decode();
+    stage.classList.remove('mirror');img.hidden=false;vid.hidden=true;msg.hidden=true;badge.hidden=true;
+    const r=detImg.detect(img),faces=r.detections||[];
+    draw(faces,img.naturalWidth,img.naturalHeight,false);
+    $('#fc').textContent=faces.length;
+    msg.hidden=false;msg.style.cssText='position:absolute;bottom:8px;background:#000a;border-radius:8px;padding:4px 10px;z-index:3';
+    msg.textContent=faces.length+(faces.length===1?' face':' faces')+' found in this photo';
+  }catch(err){msg.hidden=false;msg.textContent='Could not read that photo: '+(err&&err.message||err);}
+  e.target.value='';
+};
+window.__fg={get det(){return det},load};
+</script>
+</body></html>
