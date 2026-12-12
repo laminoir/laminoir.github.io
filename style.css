@@ -60,8 +60,3 @@ footer{position:relative;z-index:2;text-align:center;color:var(--dim);font-size:
 .pktline{position:relative;height:26px;margin:6px 0 10px;border-bottom:2px dashed var(--line)}
 .pktline i{position:absolute;top:8px;left:0;width:12px;height:12px;border-radius:50%;background:var(--g);box-shadow:0 0 14px var(--g);animation:pkt 3s linear infinite}
 @keyframes pkt{0%{left:0;background:var(--g);box-shadow:0 0 14px var(--g)}70%{left:calc(100% - 12px);background:var(--g)}71%{background:var(--m);box-shadow:0 0 14px var(--m)}100%{left:calc(100% - 12px);opacity:0;background:var(--m)}}
-
-.hero{position:relative}
-.hero-girl{position:absolute;right:-6vw;top:50%;width:min(48vw,470px);height:auto;transform:translateY(-50%);opacity:.6;z-index:-1;pointer-events:none;animation:drift 7s ease-in-out infinite}
-@keyframes drift{50%{transform:translateY(calc(-50% - 10px))}}
-@media(max-width:760px){.hero-girl{right:-18vw;width:80vw;opacity:.2}}
