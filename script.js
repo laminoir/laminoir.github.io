@@ -121,9 +121,23 @@ inp.addEventListener('keydown',async e=>{
 term.addEventListener('click',()=>inp.focus());
 say('Welcome. Type "help" to see what this shell knows.','ok');
 
-/* ---------- design section: click-to-copy swatches ---------- */
+/* ---------- design section: live theme swatches ---------- */
+const root=document.documentElement.style;
 document.getElementById('sw').addEventListener('click',async e=>{
   const b=e.target.closest('button');if(!b)return;
-  const hex=b.dataset.hex,m=document.getElementById('swMsg');
-  try{await navigator.clipboard.writeText(hex);m.textContent='copied '+hex}catch{m.textContent=hex+' (copy manually)'}
+  const hex=b.dataset.hex,name=b.querySelector('b').textContent,m=document.getElementById('swMsg');
+  const reset=(name==='ink'||name==='signal');
+  document.querySelectorAll('#sw button').forEach(x=>x.classList.toggle('on',x===b&&!reset));
+  if(reset){root.removeProperty('--g');root.removeProperty('--c');m.textContent='theme reset';}
+  else{root.setProperty('--g',hex);root.setProperty('--c',hex);m.textContent='page repainted with '+name+' '+hex;}
+  try{await navigator.clipboard.writeText(hex);m.textContent+=' · copied'}catch{}
+});
+const wt=document.getElementById('wt'),td=document.getElementById('typeDemo');
+wt.addEventListener('input',()=>{td.style.fontWeight=wt.value;document.getElementById('wtOut').textContent=wt.value});
+const sendBtn=document.getElementById('send'),dot=document.querySelector('.pktline i');
+sendBtn.addEventListener('click',()=>{
+  const lost=Math.random()<.4;
+  dot.style.animation='none';void dot.offsetWidth;
+  dot.style.animation=(lost?'pkt':'pktOk')+' 1.6s linear 1 forwards';
+  sendBtn.textContent=lost?'packet lost :( try again':'delivered ✓ send another';
 });

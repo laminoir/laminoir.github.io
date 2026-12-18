@@ -92,7 +92,7 @@
 
   <section id="fd">
     <h2><em>04</em> Design</h2>
-    <p class="sub">I design in Figma, Canva, Illustrator and Photoshop. This is the design language of this very site. Click a swatch to copy its color.</p>
+    <p class="sub">I design in Figma, Canva, Illustrator and Photoshop. This is the design language of this very site, and it is live: <strong>click a color to repaint the whole page</strong> (it also copies the code). Click <em>ink</em> to reset.</p>
     <div class="swatches" id="sw">
       <button style="--c:#070b12" data-hex="#070b12"><b>ink</b><span>#070b12</span></button>
       <button style="--c:#d7e3f4;color:#070b12" data-hex="#d7e3f4"><b>signal</b><span>#d7e3f4</span></button>
@@ -103,8 +103,8 @@
     </div>
     <p class="note" id="swMsg">&nbsp;</p>
     <div class="grid stack">
-      <div class="tile spec" data-lvl="TYPE"><b class="big-type">Aa</b><span>system monospace · 800 for display, 400 for body, wide-tracked caps for labels</span></div>
-      <div class="tile spec" data-lvl="MOTIF"><div class="pktline"><i></i></div><span>one idea everywhere: a packet moving along a link. Green means delivered, pink means lost.</span></div>
+      <div class="tile spec" data-lvl="TYPE"><b class="big-type" id="typeDemo" contenteditable="true" spellcheck="false" aria-label="Type specimen, click to edit">Aa</b><input type="range" id="wt" min="400" max="800" step="100" value="800" aria-label="Font weight"><span>system monospace · weight <output id="wtOut">800</output>. Type in the big letters and drag the slider.</span></div>
+      <div class="tile spec" data-lvl="MOTIF"><div class="pktline"><i></i></div><span>one idea everywhere: a packet moving along a link. Green means delivered, pink means lost.</span><button class="send" id="send" type="button">send a packet →</button></div>
       <div class="tile spec" data-lvl="TOOLS"><b>Figma · Canva</b><span>Illustrator · Photoshop · Tinkercad</span></div>
     </div>
   </section>

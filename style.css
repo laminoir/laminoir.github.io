@@ -60,3 +60,11 @@ footer{position:relative;z-index:2;text-align:center;color:var(--dim);font-size:
 .pktline{position:relative;height:26px;margin:6px 0 10px;border-bottom:2px dashed var(--line)}
 .pktline i{position:absolute;top:8px;left:0;width:12px;height:12px;border-radius:50%;background:var(--g);box-shadow:0 0 14px var(--g);animation:pkt 3s linear infinite}
 @keyframes pkt{0%{left:0;background:var(--g);box-shadow:0 0 14px var(--g)}70%{left:calc(100% - 12px);background:var(--g)}71%{background:var(--m);box-shadow:0 0 14px var(--m)}100%{left:calc(100% - 12px);opacity:0;background:var(--m)}}
+
+.big-type{outline:0;cursor:text;max-width:100%;overflow-wrap:anywhere;font-weight:800;transition:font-weight .15s}
+.big-type:focus{box-shadow:0 2px 0 var(--m)}
+#wt{width:100%;accent-color:var(--g);margin:8px 0 6px}
+.send{display:block;margin-top:12px;background:none;border:1px solid var(--g);color:var(--g);border-radius:8px;padding:6px 12px;font:inherit;font-size:.8rem;cursor:pointer;transition:.15s}
+.send:hover{background:var(--g);color:#070b12}
+@keyframes pktOk{0%{left:0;opacity:1}85%{left:calc(100% - 12px);opacity:1}100%{left:calc(100% - 12px);opacity:0}}
+.swatches button.on{outline:2px solid var(--fg);outline-offset:2px}
