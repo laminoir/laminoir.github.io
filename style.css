@@ -135,3 +135,10 @@ h1 .grad{background:linear-gradient(90deg,#d63384,#5b34c9 55%,#0ea5c6);-webkit-b
 .card .thumb{display:block;width:100%;height:auto;border-radius:10px;margin:0 0 14px;border:1px solid var(--line);aspect-ratio:11/6;object-fit:cover;object-position:top}
 .linkrow{display:flex;flex-wrap:wrap;gap:6px 22px}
 .cards{align-items:start}
+
+.skillgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px 28px}
+.sk h3{font-size:1rem;margin:0 0 10px}
+.sk ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.sk li{font-size:.88rem;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 12px;transition:.15s}
+.sk li:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+@media (max-width:820px){.skillgrid{grid-template-columns:1fr}}
