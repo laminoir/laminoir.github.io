@@ -158,3 +158,4 @@ h2.big{font-size:clamp(2.2rem,5.5vw,3.6rem);letter-spacing:-.03em;font-weight:80
 h2.big::after{display:none}
 .csub.wide{max-width:640px;margin-bottom:36px}
 h2.big .grad{background:linear-gradient(90deg,#d63384,#5b34c9 55%,#0ea5c6);-webkit-background-clip:text;background-clip:text;color:transparent}
+@media (min-width:821px){.skillgrid{grid-template-columns:repeat(3,1fr)}}
