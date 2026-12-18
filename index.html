@@ -3,131 +3,129 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lamia Chowdhury — Frontend &amp; Full Stack Developer</title>
-<meta name="description" content="Lamia Chowdhury: CSE student at BRAC University (AI &amp; ML major) building responsive web apps, growing into full stack.">
-<link rel="stylesheet" href="style.css?v=4">
+<title>Lamia Chowdhury — Full Stack Developer (MERN)</title>
+<meta name="description" content="Lamia Chowdhury: final-year CSE student at BRAC University (AI &amp; ML) building full stack web apps with MongoDB, Express, React and Node.js.">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
-<canvas id="net" aria-hidden="true"></canvas>
-<div class="scan" aria-hidden="true"></div>
 
-<header class="bar">
-  <span class="rec"><i></i>CAPTURING</span>
-  <nav>
-    <a href="#f1">01 hello</a><a href="#f2">02 about</a><a href="#f3">03 projects</a><a href="#fd">04 design</a><a href="#f4">05 shell</a><a href="#f5">06 connect</a>
-  </nav>
-  <span id="clock" class="clock">--:--:--</span>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="#top">Lamia Chowdhury</a>
+    <nav aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
 </header>
 
-<main>
-  <section class="hero" id="f1">
-    <p class="meta">Frame 1 · src=<b>lamia</b> dst=<b>you</b> proto=<b>HELLO/1.0</b></p>
-    <h1 id="name" data-text="LAMIA CHOWDHURY">LAMIA CHOWDHURY</h1>
-    <p class="role">FRONTEND → FULL STACK DEVELOPER</p>
-    <p class="type"><span id="typed"></span><span class="caret">▍</span></p>
-    <p class="hint">move your mouse — the network follows. <a href="#f4">or open the shell ↓</a></p>
-  </section>
-
-  <section id="f2">
-    <h2><em>02</em> About &amp; stack</h2>
-    <p class="sub">CSE student at BRAC University, majoring in Artificial Intelligence and Machine Learning. I build responsive, user-focused web apps and I'm growing into full stack.</p>
-    <div class="grid stack">
-      <div class="tile" data-lvl="FRONTEND"><b>HTML · CSS · JavaScript</b><span>Bootstrap, React, Next.js</span></div>
-      <div class="tile" data-lvl="BACKEND"><b>Node.js</b><span>server-side JavaScript</span></div>
-      <div class="tile" data-lvl="DATA"><b>MySQL · MongoDB · MariaDB</b><span>relational and document stores</span></div>
-      <div class="tile" data-lvl="LANGUAGES"><b>JavaScript · Python · C · Assembly</b><span>assembly written and run in emu8086</span></div>
-      <div class="tile" data-lvl="TOOLS"><b>Git · GitHub · Replit</b><span>version control, hosting and coding</span></div>
-      <div class="tile" data-lvl="DESIGN"><b>Figma · Canva · Illustrator · Photoshop</b><span>UI and graphic design, plus Tinkercad for 3D</span></div>
-    </div>
-    <div class="grid stack">
-      <div class="tile" data-lvl="EDUCATION"><b>BSc in CSE, BRAC University</b><span>2023 to 2027 (running), Dhaka</span></div>
-      <div class="tile" data-lvl="CERTIFICATE"><b>Web Development</b><span>2024</span></div>
-      <div class="tile" data-lvl="EXPERIENCE"><b>Tutor, 2 years</b><span>English-medium students: all subjects at junior level; Computer Science, Math and Physics for O Level and A Level · CareTutor certified</span></div>
-      <div class="tile" data-lvl="COMMUNITY"><b>BUAC &amp; BRAC Cultural Club</b><span>member of the BRAC University Adventure Club and the Cultural Club</span></div>
-      <div class="tile" data-lvl="SCOUTS"><b>Scout, with certificate</b><span>took part in scouting when I was young</span></div>
+<main id="top">
+  <section class="hero wrap">
+    <p class="status"><i></i>Open to internships &amp; junior roles</p>
+    <h1>Lamia Chowdhury</h1>
+    <p class="role">Full Stack Developer · MERN Stack</p>
+    <p class="lead">Final-year CSE student at BRAC University (AI &amp; ML). I build web apps end to end with MongoDB, Express, React and Node.js, and I write automated tests for them.</p>
+    <div class="actions">
+      <a class="btn primary" href="#projects">View projects</a>
+      <a class="btn" href="mailto:lamia.chowdhury0014@gmail.com">Email me</a>
+      <a class="btn" href="https://github.com/laminoir">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/lamia-chowdhury-dev">LinkedIn</a>
     </div>
   </section>
 
-  <section id="f3">
-    <h2><em>03</em> Projects</h2>
-    <p class="sub">Click a project to open it.</p>
-    <div class="routes">
-      <details open>
-        <summary><code>10.10.0.0/16</code><strong>BRACU Lost &amp; Found ★ MERN stack</strong><span class="ttl">ttl=64</span></summary>
-        <p>MERN web app where students report lost or found items, then search and filter. Sign-up is limited to BRACU emails with email verification. A finder can ask a question only the owner can answer and approves the claim before contact details are shared. Match notifications link lost and found posts. 14 automated tests, including an end-to-end API test on in-memory MongoDB.</p>
-        <a href="https://github.com/laminoir/bracu-lost-and-found">source → github.com/laminoir/bracu-lost-and-found</a>
-      </details>
-      <details>
-        <summary><code>172.16.0.0/12</code><strong>Attention Packet Loss ★ live</strong><span class="ttl">ttl=255</span></summary>
-        <p>Frontend app: state management, localStorage persistence and data visualisation in vanilla JS. Logs distractions, computes goodput and packet loss from context switches. Privacy-first, no server.</p>
-        <a href="attention-loss/">launch it → attention-loss/</a>
-      </details>
-      <details>
-        <summary><code>172.20.0.0/14</code><strong>Focus Guard ★ computer vision</strong><span class="ttl">ttl=128</span></summary>
-        <p>Real-time face detection in the browser: webcam frames go through a small neural network (BlazeFace via MediaPipe, WebAssembly) to draw face boxes and track how long you stay at your desk. Runs on-device, nothing is uploaded.</p>
-        <a href="focus-guard/">launch it (needs a camera) → focus-guard/</a>
-      </details>
-      <details open>
-        <summary><code>10.9.0.0/16</code><strong>Quiet Hunter ★ mobile app</strong><span class="ttl">ttl=64</span></summary>
-        <p>Installable mobile app (PWA): turns your phone mic into a sound meter, ranks the quietest places you find, and runs silence challenges. Web Audio API, offline service worker, all processing on-device.</p>
-        <a href="quiet-hunter/">open it on your phone → quiet-hunter/</a>
-      </details>
-      <details>
-        <summary><code>10.8.0.0/16</code><strong>Packet Loss Tracker ★ full stack</strong><span class="ttl">ttl=64</span></summary>
-        <p>Full-stack app: Express REST API, SQLite database, token authentication (scrypt-hashed passwords), input validation and integration tests, with a vanilla JS frontend.</p>
-        <a href="https://github.com/laminoir/packet-loss-tracker">source → github.com/laminoir/packet-loss-tracker</a>
-      </details>
-      <details open>
-        <summary><code>10.5.0.0/16</code><strong>SkyDrift: Infinite (Python + PyOpenGL)</strong><span class="ttl">ttl=64</span></summary>
-        <p>A 3D flight game: collect gems in one mode, or fight enemy planes and a giant boss in the other. Machine gun and limited missiles, hull health, first-person cockpit camera, day and night, boost and cheat modes, and procedurally generated infinite terrain, clouds and trees.</p>
-        <a href="https://github.com/laminoir/3D-game-sky-drift">source → github.com/laminoir/3D-game-sky-drift</a>
-      </details>
-      <details>
-        <summary><code>10.6.0.0/16</code><strong>Banking System in Assembly language</strong><span class="ttl">ttl=64</span></summary>
-        <p>Account creation, login with 3 attempts before the account locks, deposits, withdrawals, transaction history and a daily withdrawal limit, all written in assembly.</p>
-        <a href="https://github.com/laminoir/Banking-System">source → github.com/laminoir/Banking-System</a>
-      </details>
+  <section id="about" class="wrap">
+    <h2>About</h2>
+    <div class="two">
+      <p>I am a CSE student at BRAC University in Dhaka, majoring in Artificial Intelligence and Machine Learning. I learn by shipping real projects: a MERN app with email verification and ownership checks, a full stack tracker with token authentication, a 3D flight game, and a banking system written in assembly.</p>
+      <ul class="facts">
+        <li><b>Education</b>BSc in CSE, BRAC University, 2023 to present</li>
+        <li><b>Certificate</b>Web Development, 2024</li>
+        <li><b>Experience</b>Tutor for 2 years: English-medium students, all subjects at junior level; Computer Science, Math and Physics for O Level and A Level. CareTutor certified.</li>
+        <li><b>Community</b>Member of the BRAC University Adventure Club (BUAC) and the BRAC Cultural Club</li>
+      </ul>
     </div>
   </section>
 
-  <section id="fd">
-    <h2><em>04</em> Design</h2>
-    <p class="sub">I design in Figma, Canva, Illustrator and Photoshop. This is the design language of this very site, and it is live: <strong>click a color to repaint the whole page</strong> (it also copies the code). Click <em>ink</em> to reset.</p>
-    <div class="swatches" id="sw">
-      <button style="--c:#070b12" data-hex="#070b12"><b>ink</b><span>#070b12</span></button>
-      <button style="--c:#d7e3f4;color:#070b12" data-hex="#d7e3f4"><b>signal</b><span>#d7e3f4</span></button>
-      <button style="--c:#7dffb2;color:#070b12" data-hex="#7dffb2"><b>goodput</b><span>#7dffb2</span></button>
-      <button style="--c:#ff5cc8;color:#070b12" data-hex="#ff5cc8"><b>loss</b><span>#ff5cc8</span></button>
-      <button style="--c:#5cd6ff;color:#070b12" data-hex="#5cd6ff"><b>link</b><span>#5cd6ff</span></button>
-      <button style="--c:#ffd166;color:#070b12" data-hex="#ffd166"><b>warn</b><span>#ffd166</span></button>
-    </div>
-    <p class="note" id="swMsg">&nbsp;</p>
-    <div class="grid stack">
-      <div class="tile spec" data-lvl="TYPE"><b class="big-type" id="typeDemo" contenteditable="true" spellcheck="false" aria-label="Type specimen, click to edit">Aa</b><input type="range" id="wt" min="400" max="800" step="100" value="800" aria-label="Font weight"><span>system monospace · weight <output id="wtOut">800</output>. Type in the big letters and drag the slider.</span></div>
-      <div class="tile spec" data-lvl="MOTIF"><div class="pktline"><i></i></div><span>one idea everywhere: a packet moving along a link. Green means delivered, pink means lost.</span><button class="send" id="send" type="button">send a packet →</button></div>
-      <div class="tile spec" data-lvl="TOOLS"><b>Figma · Canva</b><span>Illustrator · Photoshop · Tinkercad</span></div>
+  <section id="projects" class="wrap">
+    <h2>Projects</h2>
+    <div class="cards">
+
+      <article class="card featured">
+        <p class="tags"><span>MERN</span><span>Featured</span></p>
+        <h3>BRACU Lost &amp; Found</h3>
+        <p>A web app where students report lost or found items, then search and filter. Sign-up is limited to BRACU emails with email verification. A finder can ask a question only the owner can answer, and approves the claim before contact details are shared. Match notifications link lost and found posts.</p>
+        <p class="meta">MongoDB · Express · React · Node.js · 14 automated tests, including an end-to-end API test on in-memory MongoDB.</p>
+        <a class="more" href="https://github.com/laminoir/bracu-lost-and-found">View source on GitHub →</a>
+      </article>
+
+      <article class="card">
+        <p class="tags"><span>Full stack</span></p>
+        <h3>Packet Loss Tracker</h3>
+        <p>Express REST API with SQLite, token authentication (scrypt-hashed passwords), input validation and integration tests, with a vanilla JavaScript frontend.</p>
+        <a class="more" href="https://github.com/laminoir/packet-loss-tracker">View source on GitHub →</a>
+      </article>
+
+      <article class="card">
+        <p class="tags"><span>Mobile web app</span><span>Live</span></p>
+        <h3>Quiet Hunter</h3>
+        <p>An installable app (PWA) that turns your phone microphone into a sound meter, ranks the quietest places you find, and runs silence challenges. Web Audio API and an offline service worker; all processing stays on the device.</p>
+        <a class="more" href="quiet-hunter/">Open the app →</a>
+      </article>
+
+      <article class="card">
+        <p class="tags"><span>Computer vision</span><span>Live</span></p>
+        <h3>Focus Guard</h3>
+        <p>Real-time face detection in the browser. Webcam frames go through a small neural network (BlazeFace via MediaPipe, WebAssembly) to draw face boxes and track how long you stay at your desk. Runs on-device; nothing is uploaded.</p>
+        <a class="more" href="focus-guard/">Open the app (needs a camera) →</a>
+      </article>
+
+      <article class="card">
+        <p class="tags"><span>Frontend</span><span>Live</span></p>
+        <h3>Attention Packet Loss</h3>
+        <p>State management, localStorage persistence and data visualisation in vanilla JavaScript. Logs distractions and computes goodput and packet loss from context switches. Privacy-first, no server.</p>
+        <a class="more" href="attention-loss/">Open the app →</a>
+      </article>
+
+      <article class="card">
+        <p class="tags"><span>Python</span><span>OpenGL</span></p>
+        <h3>SkyDrift: Infinite</h3>
+        <p>A 3D flight game: collect gems in one mode, or fight enemy planes and a giant boss in the other. Machine gun and limited missiles, hull health, cockpit camera, day and night, and procedurally generated terrain, clouds and trees.</p>
+        <a class="more" href="https://github.com/laminoir/3D-game-sky-drift">View source on GitHub →</a>
+      </article>
+
+      <article class="card">
+        <p class="tags"><span>Assembly</span></p>
+        <h3>Banking System</h3>
+        <p>Account creation, login that locks after 3 failed attempts, deposits, withdrawals with a daily limit, and transaction history, all written in 8086 assembly.</p>
+        <a class="more" href="https://github.com/laminoir/Banking-System">View source on GitHub →</a>
+      </article>
+
     </div>
   </section>
 
-  <section id="f4">
-    <h2><em>05</em> Interactive shell</h2>
-    <p class="sub">Try <code>help</code>. Everything on this page is also in here.</p>
-    <div class="term" id="term">
-      <div id="out"></div>
-      <label class="line"><span class="ps">visitor@lamia ~ %</span>
-        <input id="in" autocomplete="off" spellcheck="false" aria-label="terminal input"></label>
-    </div>
+  <section id="skills" class="wrap">
+    <h2>Skills</h2>
+    <dl class="skills">
+      <div><dt>Frontend</dt><dd>HTML · CSS · JavaScript · React · Next.js · Bootstrap · Tailwind CSS</dd></div>
+      <div><dt>Backend</dt><dd>Node.js · Express · REST APIs</dd></div>
+      <div><dt>Databases</dt><dd>MongoDB · Mongoose · MySQL · MariaDB · SQLite</dd></div>
+      <div><dt>Languages</dt><dd>JavaScript · Python · C · Assembly (8086)</dd></div>
+      <div><dt>Tools</dt><dd>Git · GitHub · Automated testing · Replit</dd></div>
+      <div><dt>Design</dt><dd>Figma · Canva · Illustrator · Photoshop · Tinkercad</dd></div>
+    </dl>
   </section>
 
-  <section id="f5">
-    <h2><em>06</em> Connect</h2>
-    <a class="big" href="mailto:lamia.chowdhury0014@gmail.com">lamia.chowdhury0014@gmail.com <span>→</span></a>
-    <p><a href="https://github.com/laminoir">github.com/laminoir</a></p>
-    <p class="sub">Looking for a frontend or full stack developer role. Let's build something.</p>
+  <section id="contact" class="wrap contact">
+    <h2>Contact</h2>
+    <p>I am looking for an internship or junior developer role. Let's build something.</p>
+    <p><a class="mail" href="mailto:lamia.chowdhury0014@gmail.com">lamia.chowdhury0014@gmail.com</a></p>
+    <p class="links"><a href="https://github.com/laminoir">GitHub</a> · <a href="https://www.linkedin.com/in/lamia-chowdhury-dev">LinkedIn</a></p>
   </section>
 </main>
 
-<footer>EOF — <span id="y"></span> Lamia Chowdhury · 0 packets dropped</footer>
-<script src="script.js?v=4"></script>
+<footer><div class="wrap">© <span id="y"></span> Lamia Chowdhury · Dhaka, Bangladesh</div></footer>
+<script src="script.js?v=5"></script>
 </body>
 </html>
