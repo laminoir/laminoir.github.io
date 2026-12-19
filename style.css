@@ -159,3 +159,58 @@ h2.big::after{display:none}
 .csub.wide{max-width:640px;margin-bottom:36px}
 h2.big .grad{background:linear-gradient(90deg,#d63384,#5b34c9 55%,#0ea5c6);-webkit-background-clip:text;background-clip:text;color:transparent}
 @media (min-width:821px){.skillgrid{grid-template-columns:repeat(3,1fr)}}
+
+/* Elegant editorial look: warm paper, soft black, one ink-blue accent. */
+:root{
+  --bg:#fbf9f6;--surface:#ffffff;--ink:#1f1d1b;--muted:#67625c;--line:#e9e4dc;
+  --accent:#2f4a6d;--accent-soft:#eef1f5;--ok:#3f6b4f;--radius:10px;--shadow:none;
+}
+body{font-family:"Nunito",system-ui,-apple-system,sans-serif}
+body::before{display:none}
+h1,h2,h3,.brand{font-family:"Fraunces",Georgia,serif}
+h1{font-size:clamp(2.4rem,4.8vw,3.5rem);font-weight:600;letter-spacing:-.015em}
+h2,h2.big{font-weight:600;letter-spacing:-.01em}
+h2::after{width:44px;height:1px}
+h1 .grad,h2.big .grad{background:none;color:var(--accent)}
+.proof b{font-family:"Fraunces",Georgia,serif;font-weight:600;background:none;color:var(--ink)}
+.namerow{flex-direction:column;align-items:flex-start;gap:18px}
+.top{background:rgba(251,249,246,.92)}
+.status{background:transparent;border-color:var(--line);color:var(--muted)}
+.btn{border-radius:999px;padding:11px 22px}
+.btn.primary:hover{background:#223854}
+.avatar{border:1px solid var(--line);box-shadow:0 0 0 5px var(--surface),0 0 0 6px var(--line)}
+.shot,.shot:hover{transform:none;box-shadow:0 24px 50px -28px rgba(31,29,27,.35),0 0 0 1px var(--line)}
+.proof{gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.proof li{background:transparent;border:0;border-radius:0;padding:22px 16px}
+.card:hover,.card.featured{border-color:#c9c2b6}
+.card.featured{background:var(--surface)}
+.tags span,.tags span:last-child:not(:only-child){background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:2px 10px}
+
+/* Professional: white, charcoal, one navy accent. */
+:root{
+  --bg:#ffffff;--surface:#ffffff;--ink:#16202c;--muted:#515d6b;--line:#e3e7ec;
+  --accent:#1e4a7a;--accent-soft:#eef3f8;--radius:8px;
+}
+body{background:#fff;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3,.brand,.proof b{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+h1{font-weight:700;letter-spacing:-.025em}
+h2,h2.big{font-weight:700;letter-spacing:-.015em}
+.top{background:rgba(255,255,255,.94)}
+h1 .grad,h2.big .grad{color:var(--ink)}
+.role{color:var(--accent)}
+h2::after{width:40px;height:3px;border-radius:0;background:var(--accent)}
+.btn{border-radius:6px}
+.btn.primary{background:var(--accent);border-color:var(--accent)}
+.btn.primary:hover{background:#173a60;border-color:#173a60}
+.avatar{border:1px solid var(--line);box-shadow:none}
+.status{background:#fff;border-color:var(--line);color:var(--muted)}
+.proof b{color:var(--accent)}
+.card:hover,.card.featured{border-color:#b9c6d6}
+.tags span,.tags span:last-child:not(:only-child){background:var(--accent-soft);border-color:var(--accent-soft);color:var(--accent);border-radius:4px}
+
+/* Soft floating background. */
+.bg i{filter:blur(60px);opacity:.7}
+.bg i:nth-child(1){background:rgba(30,74,122,.22);animation-duration:14s}
+.bg i:nth-child(2){background:rgba(70,140,200,.20);animation-duration:18s}
+.bg i:nth-child(3){background:rgba(110,120,190,.18);animation-duration:21s}
+#dots{opacity:.55}
