@@ -250,3 +250,9 @@ nav a[href="#contact"]{background:var(--accent);color:#fff;border-radius:6px;pad
 .contact .cinfo li{box-shadow:none;border-radius:6px}
 @media(max-width:600px){.contact .cgrid{padding:20px}}
 @media(prefers-reduced-motion:reduce){.card,.card:hover{transition:none;transform:none}}
+
+/* Highlight the strongest points: live app, tests, verified work. */
+.hero .lead strong{color:var(--ink);background:linear-gradient(transparent 62%,#ffe8a3 62%)}
+.hero .proof li:nth-child(-n+2){background:var(--accent-soft);border-color:#c9d8ea;box-shadow:inset 0 3px 0 var(--accent)}
+.hero .proof li:nth-child(-n+2) b{font-size:2rem}
+.hero .btn.primary{box-shadow:0 10px 22px -10px rgba(30,74,122,.7)}
