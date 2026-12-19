@@ -220,3 +220,33 @@ h2::after{width:40px;height:3px;border-radius:0;background:var(--accent)}
 .status i{width:9px;height:9px;background:#fff;animation:ping 1.8s ease-out infinite}
 @keyframes ping{0%{box-shadow:0 0 0 0 rgba(255,255,255,.8)}70%,100%{box-shadow:0 0 0 8px rgba(255,255,255,0)}}
 @media(prefers-reduced-motion:reduce){.status i{animation:none}}
+
+/* Professional layout: clear sections, scannable projects and skills. */
+section{scroll-margin-top:72px}
+section h2,section h2.big{font-size:clamp(1.6rem,2.6vw,2.1rem)}
+.kicker{color:var(--accent);text-transform:uppercase;letter-spacing:.12em;font-size:.75rem;font-weight:700}
+nav a[href="#contact"]{background:var(--accent);color:#fff;border-radius:6px;padding:7px 14px}
+
+.card,.card.featured{border-radius:8px;background:#fff;transition:transform .2s,box-shadow .2s,border-color .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 16px 32px -22px rgba(22,32,44,.35)}
+.card.featured{border-left:4px solid var(--accent)}
+.highlights{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.highlights li{position:relative;padding-left:24px;color:var(--ink);font-size:.95rem}
+.highlights li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:700}
+@media(min-width:861px){
+  .card.featured{display:grid;grid-template-columns:1.5fr 1fr;column-gap:40px}
+  .card.featured>*{grid-column:1}
+  .card.featured>.highlights{grid-column:2;grid-row:1/span 5;align-self:center;border-left:1px solid var(--line);padding-left:32px}
+}
+@media(max-width:860px){.highlights{margin-top:16px}}
+
+#skills .skillgrid{display:block;border-top:1px solid var(--line)}
+#skills .sk{display:grid;grid-template-columns:180px 1fr;gap:16px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line)}
+#skills .sk h3{margin:0}
+#skills .sk li{border-radius:4px;background:#fff}
+@media(max-width:600px){#skills .sk{grid-template-columns:1fr;gap:10px}}
+
+.contact .cgrid{background:var(--accent-soft);border:1px solid #d6e0ec;border-radius:10px;padding:36px}
+.contact .cinfo li{box-shadow:none;border-radius:6px}
+@media(max-width:600px){.contact .cgrid{padding:20px}}
+@media(prefers-reduced-motion:reduce){.card,.card:hover{transition:none;transform:none}}
