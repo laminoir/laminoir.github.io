@@ -9,7 +9,7 @@ document.getElementById('y').textContent = new Date().getFullYear();
   var dpr = Math.min(window.devicePixelRatio || 1, 2);
   var W, H, dots = [], bursts = [], rings = [];
   var ptr = { x: -9999, y: -9999, on: false };
-  var PURPLE = '30,74,122';
+  var PURPLE = '90,90,90';
 
   function size() {
     W = cv.width = innerWidth * dpr;

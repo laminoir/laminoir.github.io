@@ -256,3 +256,35 @@ nav a[href="#contact"]{background:var(--accent);color:#fff;border-radius:6px;pad
 .hero .proof li:nth-child(-n+2){background:var(--accent-soft);border-color:#c9d8ea;box-shadow:inset 0 3px 0 var(--accent)}
 .hero .proof li:nth-child(-n+2) b{font-size:2rem}
 .hero .btn.primary{box-shadow:0 10px 22px -10px rgba(30,74,122,.7)}
+
+/* One colour family: navy and soft blue. */
+.status{background:var(--accent);border-color:var(--accent);box-shadow:0 8px 20px -10px rgba(30,74,122,.6)}
+.hero .lead strong{background:linear-gradient(transparent 62%,#d6e4f5 62%)}
+.tags span,.tags span:last-child:not(:only-child){background:var(--accent-soft);border-color:var(--accent-soft);color:var(--accent)}
+
+/* Main colour: deep teal. */
+:root{--accent:#0f5f66;--accent-soft:#e8f2f2}
+.btn.primary{background:var(--accent);border-color:var(--accent)}
+.btn.primary:hover{background:#0b4a50;border-color:#0b4a50}
+.hero .btn.primary{box-shadow:0 10px 22px -10px rgba(15,95,102,.6)}
+.status{box-shadow:0 8px 20px -10px rgba(15,95,102,.6)}
+.hero .lead strong{background:linear-gradient(transparent 62%,#cfe6e6 62%)}
+.hero .proof li:nth-child(-n+2){border-color:#c6dfe0}
+.contact .cgrid{border-color:#cfe3e4}
+.bg i:nth-child(1){background:rgba(15,95,102,.18)}
+.bg i:nth-child(2){background:rgba(70,160,165,.17)}
+.bg i:nth-child(3){background:rgba(100,135,160,.14)}
+
+/* Black and white; the green badge is the only colour. */
+:root{--bg:#fff;--ink:#111111;--muted:#555555;--line:#e5e5e5;--accent:#111111;--accent-soft:#f4f4f4}
+.btn.primary{background:#111;border-color:#111}
+.btn.primary:hover{background:#333;border-color:#333}
+.hero .btn.primary{box-shadow:0 10px 22px -12px rgba(0,0,0,.5)}
+.status{background:#0f7a4d;border-color:#0f7a4d;box-shadow:0 8px 20px -10px rgba(15,122,77,.6)}
+.hero .lead strong{background:none;color:#111}
+.hero .proof li:nth-child(-n+2){border-color:#e5e5e5}
+.contact .cgrid{border-color:#e5e5e5}
+.cinfo .mail,.cinfo a,.more,.social a{color:#111}
+.bg i:nth-child(1){background:rgba(0,0,0,.07)}
+.bg i:nth-child(2){background:rgba(0,0,0,.05)}
+.bg i:nth-child(3){background:rgba(0,0,0,.05)}
