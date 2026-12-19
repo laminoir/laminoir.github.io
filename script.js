@@ -98,3 +98,54 @@ document.getElementById('y').textContent = new Date().getFullYear();
   addEventListener('resize', function () { size(); if (still) draw(); });
   size(); draw();
 })();
+
+/* scroll reveal: blocks rise, grow slightly and fade in as they enter the screen */
+(function () {
+  if (!('IntersectionObserver' in window) || !Element.prototype.animate) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var els = document.querySelectorAll('.proof, main section:not(.hero) > :not(.two):not(.cards):not(.skillgrid), .two > p, .facts li, .card, .sk');
+  var io = new IntersectionObserver(function (entries) {
+    var n = 0;
+    entries.forEach(function (e) {
+      if (!e.isIntersecting || !e.target.classList.contains('rv')) return;
+      e.target.classList.remove('rv');
+      e.target.animate(
+        [{ opacity: 0, translate: '0 130px', scale: 0.84, filter: 'blur(10px)' },
+         { opacity: 1, translate: '0 0', scale: 1, filter: 'blur(0)' }],
+        { duration: 1100, delay: n++ * 140, easing: 'cubic-bezier(.22,.8,.24,1)', fill: 'backwards' });
+    });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  // hide again once a block is fully below the screen, so it replays on the way back down
+  var reset = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting && e.boundingClientRect.top >= innerHeight && !e.target.getAnimations().length) {
+        e.target.classList.add('rv');
+      }
+    });
+  });
+  els.forEach(function (el) { el.classList.add('rv'); io.observe(el); reset.observe(el); });
+})();
+
+/* sliding strip, and the hero screenshot drifting as the page scrolls */
+(function () {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var track = document.querySelector('.track');
+  if (track) {
+    var copy = track.firstElementChild.cloneNode(true);
+    copy.setAttribute('aria-hidden', 'true');
+    track.appendChild(copy);
+    track.classList.add('run');
+  }
+  var shot = document.querySelector('.shot');
+  var wide = matchMedia('(min-width: 821px)');
+  function drift() {
+    var y = Math.min(scrollY, 700);
+    shot.style.transform = wide.matches ? 'translateY(' + (-0.18 * y) + 'px) scale(' + (1 + y * 0.0002) + ')' : '';
+  }
+  if (shot) {
+    shot.style.transition = 'box-shadow .25s';
+    addEventListener('scroll', drift, { passive: true });
+    addEventListener('resize', drift);
+    drift();
+  }
+})();

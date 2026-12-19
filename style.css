@@ -284,3 +284,21 @@ nav a[href="#contact"]{background:var(--accent);color:#fff;border-radius:6px;pad
 .hero .avatar{border:3px solid #fff;box-shadow:0 0 0 3px var(--accent),0 12px 26px -10px rgba(30,74,122,.6)}
 .hero h1::after{content:"";display:block;width:88px;height:5px;margin-top:12px;border-radius:5px;background:linear-gradient(90deg,var(--accent),#7aa7d9)}
 .hero .shot{box-shadow:0 36px 60px -26px rgba(30,74,122,.55),0 0 0 1px rgba(30,74,122,.14)}
+
+/* Scroll reveal: hidden until script.js fades each block in. */
+.rv{opacity:0}
+@media print{.rv{opacity:1}}
+
+/* Sliding technology strip. */
+.strip{overflow:hidden;margin-top:56px;padding:22px 0;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.track{display:flex;width:max-content}
+.track ul{display:flex;gap:64px;margin:0;padding:0 64px 0 0;list-style:none}
+.track li{font-size:1.5rem;font-weight:700;letter-spacing:-.01em;white-space:nowrap;color:var(--muted);opacity:.6}
+.track.run{animation:slide 32s linear infinite}
+@keyframes slide{to{transform:translateX(-50%)}}
+.track:not(.run),.track:not(.run) ul{width:auto;flex-wrap:wrap;justify-content:center;row-gap:8px}
+.track:not(.run) ul{padding:0 24px;gap:12px 32px}
+
+/* Frosted header: the page shows through as it scrolls under. */
+.top{background:rgba(255,255,255,.7);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6)}
