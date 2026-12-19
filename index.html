@@ -11,10 +11,7 @@
 <meta property="og:url" content="https://laminoir.github.io/">
 <meta property="og:image" content="https://laminoir.github.io/assets/lost-found.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=48">
+<link rel="stylesheet" href="style.css?v=49">
 </head>
 <body>
 <div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -37,7 +34,7 @@
     <div class="hero-grid">
       <div class="hero-text">
         <p class="status"><i></i>Open to internships &amp; junior roles</p>
-        <div class="namerow"><img class="avatar" src="assets/lamia.jpg" alt="Photo of Lamia Chowdhury" width="96" height="96"><h1>Lamia <span class="grad">Chowdhury</span></h1></div>
+        <div class="namerow"><img class="avatar" src="assets/lamia-face.jpg" alt="Photo of Lamia Chowdhury" width="96" height="96"><h1>Lamia <span class="grad">Chowdhury</span></h1></div>
         <p class="role">Full Stack Developer · MERN Stack</p>
         <p class="lead">Final-year CSE student at BRAC University. I build web apps end to end with MongoDB, Express, React and Node.js, <strong>deploy them</strong>, and <strong>write automated tests</strong> for them.</p>
         <div class="actions">
@@ -85,6 +82,11 @@
         <h3>BRACU Lost &amp; Found</h3>
         <p>A web app where students report lost or found items, then search and filter. Sign-up is limited to BRACU emails with email verification. A finder can ask a question only the owner can answer, and approves the claim before contact details are shared. Returning an item earns points on a leaderboard, and unclaimed items are directed to the university desk after at most 2 days.</p>
         <p class="meta">MongoDB · Express · React · Node.js · 23 automated tests, including end-to-end API tests on in-memory MongoDB, with CI and rate limiting.</p>
+        <ol class="how" aria-label="How it works">
+          <li><b>Report</b>A student posts a lost or found item.</li>
+          <li><b>Claim</b>A question only the owner can answer, then approval.</li>
+          <li><b>Return</b>Contacts are shared and the finder earns points.</li>
+        </ol>
         <span class="linkrow"><a class="more" href="https://bracu-lost-and-found-03u9.onrender.com">Live demo →</a><a class="more" href="https://github.com/laminoir/bracu-lost-and-found">Source on GitHub →</a></span>
         <ul class="highlights">
           <li>Verified BRACU email sign-up</li>
@@ -93,6 +95,7 @@
           <li>23 automated tests with CI</li>
           <li>Rate limiting on sign-up emails</li>
         </ul>
+        <p class="wake">Free hosting: the first visit can take up to a minute to load.</p>
       </article>
 
       <article class="card">
