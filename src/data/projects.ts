@@ -46,6 +46,7 @@ export const featured: {
     image: documentCheck,
     alt: 'An invoice with its total highlighted, above a warning that the subtotal plus tax does not equal the total',
     summary: 'Reads invoices from PDFs, scans and spreadsheets, then tests every value before trusting it. Here it caught a total that does not match its own subtotal and tax.',
+    work: 'This was a take-home assessment, built with extensive help from Claude Code.',
     stack: 'Python, FastAPI, PostgreSQL, React, OCR, local language model',
     proof: [
       { text: 'Measured on 60 synthetic invoices, with the failures listed.', link: 'Read the evaluation', href: `${gh}/document-intelligence-system/blob/main/docs/EVALUATION.md` },
