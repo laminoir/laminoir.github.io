@@ -1,47 +1,43 @@
 const gh = 'https://github.com/laminoir';
-const lost = { label: 'Lost & Found', href: '/work/lost-and-found/' };
-const doc = { label: 'Document Intelligence', href: '/work/document-intelligence/' };
-const tracker = { label: 'Packet Loss Tracker', href: '/work/packet-loss-tracker/' };
-const focus = { label: 'Focus Guard', href: '/focus-guard/' };
-const quiet = { label: 'Quiet Hunter', href: '/quiet-hunter/' };
-const sky = { label: 'SkyDrift', href: `${gh}/3D-game-sky-drift` };
-const bank = { label: 'Banking System', href: `${gh}/Banking-System` };
+const lost = '/work/lost-and-found/';
+const doc = '/work/document-intelligence/';
+const tracker = '/work/packet-loss-tracker/';
+const focus = '/focus-guard/';
+const quiet = '/quiet-hunter/';
+const sky = `${gh}/3D-game-sky-drift`;
+const bank = `${gh}/Banking-System`;
 
-// Rule for this table: a skill goes in only if a public project shows it.
-// "assisted" marks skills whose only proof so far was built with heavy AI help.
-export const skills: { area: string; items: { name: string; where: { label: string; href: string }[]; assisted?: boolean }[] }[] = [
-  { area: 'Languages', items: [
-    { name: 'JavaScript', where: [lost, tracker, quiet] },
-    { name: 'Python', where: [sky, doc] },
-    { name: '8086 assembly', where: [bank] },
-    { name: 'TypeScript', where: [doc], assisted: true },
-  ] },
+// "project" is a public project that uses the skill; its box becomes a link.
+// "assisted" marks skills whose only public project was built with heavy AI help.
+export const skills: { area: string; items: { name: string; project?: string; assisted?: boolean }[] }[] = [
   { area: 'Frontend', items: [
-    { name: 'React', where: [lost, doc] },
-    { name: 'HTML and CSS', where: [lost, quiet] },
-    { name: 'Browser APIs: audio, camera, offline', where: [quiet, focus] },
+    { name: 'HTML', project: lost }, { name: 'CSS', project: lost }, { name: 'JavaScript', project: lost },
+    { name: 'React', project: lost }, { name: 'Next.js' }, { name: 'Bootstrap' }, { name: 'Tailwind CSS' },
+    { name: 'Browser APIs', project: quiet },
   ] },
   { area: 'Backend', items: [
-    { name: 'Node.js, Express and REST APIs', where: [lost, tracker] },
-    { name: 'JWT sign-in', where: [lost] },
-    { name: 'Password hashing: bcrypt, scrypt', where: [lost, tracker] },
-    { name: 'FastAPI', where: [doc], assisted: true },
+    { name: 'Node.js', project: lost }, { name: 'Express', project: lost }, { name: 'FastAPI', project: doc, assisted: true },
+    { name: 'REST APIs', project: tracker }, { name: 'JWT sign-in', project: lost }, { name: 'Password hashing', project: tracker },
   ] },
   { area: 'Databases', items: [
-    { name: 'MongoDB and Mongoose', where: [lost] },
-    { name: 'SQLite', where: [tracker] },
-    { name: 'PostgreSQL', where: [doc], assisted: true },
+    { name: 'MongoDB', project: lost }, { name: 'Mongoose', project: lost }, { name: 'PostgreSQL', project: doc, assisted: true },
+    { name: 'MySQL' }, { name: 'MariaDB' }, { name: 'SQLite', project: tracker },
+  ] },
+  { area: 'Languages', items: [
+    { name: 'JavaScript', project: tracker }, { name: 'TypeScript', project: doc, assisted: true }, { name: 'Python', project: sky },
+    { name: 'C' }, { name: 'Assembly (8086)', project: bank },
   ] },
   { area: 'Tools', items: [
-    { name: 'Git and pull requests', where: [lost] },
-    { name: 'Automated tests and GitHub Actions', where: [lost, tracker] },
-    { name: 'Deployment on Render', where: [lost] },
-    { name: 'Docker', where: [doc], assisted: true },
+    { name: 'Git', project: `${gh}/bracu-lost-and-found/commits/main` }, { name: 'GitHub', project: gh },
+    { name: 'GitHub Actions (CI)', project: `${gh}/bracu-lost-and-found/actions/workflows/ci.yml` },
+    { name: 'Docker', project: doc, assisted: true }, { name: 'Render', project: lost }, { name: 'Vercel' },
+    { name: 'Automated testing', project: `${gh}/bracu-lost-and-found/tree/main/server/test` },
   ] },
   { area: 'AI', items: [
-    { name: 'Face detection with MediaPipe', where: [focus] },
-    { name: 'OCR and local language models', where: [doc], assisted: true },
+    { name: 'Face detection (MediaPipe)', project: focus }, { name: 'OCR', project: doc, assisted: true },
+    { name: 'Local language models', project: doc, assisted: true },
   ] },
+  { area: 'Design', items: [{ name: 'Figma' }, { name: 'Canva' }, { name: 'Illustrator' }, { name: 'Photoshop' }] },
 ];
 
 export const experience: { role: string; place: string; when: string; text?: string }[] = [
