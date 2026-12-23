@@ -2,7 +2,6 @@ const gh = 'https://github.com/laminoir';
 const lost = '/work/lost-and-found/';
 const doc = '/work/document-intelligence/';
 const tracker = '/work/packet-loss-tracker/';
-const focus = '/focus-guard/';
 const quiet = '/quiet-hunter/';
 const sky = `${gh}/3D-game-sky-drift`;
 const bank = `${gh}/Banking-System`;
@@ -31,10 +30,6 @@ export const skills: { area: string; items: { name: string; project?: string }[]
     { name: 'GitHub Actions (CI)', project: `${gh}/bracu-lost-and-found/actions/workflows/ci.yml` },
     { name: 'Docker', project: doc }, { name: 'Render', project: lost }, { name: 'Vercel' },
     { name: 'Automated testing', project: `${gh}/bracu-lost-and-found/tree/main/server/test` },
-  ] },
-  { area: 'AI', items: [
-    { name: 'Face detection (MediaPipe)', project: focus }, { name: 'OCR', project: doc },
-    { name: 'Local language models', project: doc },
   ] },
   { area: 'Design', items: [{ name: 'Figma' }, { name: 'Canva' }, { name: 'Illustrator' }, { name: 'Photoshop' }] },
 ];
