@@ -1,5 +1,9 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Log your day like a network link and see how much deep work was lost to interruptions. Saved only in your browser.">
+<link rel="canonical" href="https://laminoir.github.io/attention-loss/">
+<meta property="og:type" content="website"><meta property="og:title" content="Attention Packet Loss"><meta property="og:description" content="Log your day like a network link and see how much deep work was lost to interruptions. Saved only in your browser."><meta property="og:url" content="https://laminoir.github.io/attention-loss/"><meta property="og:image" content="https://laminoir.github.io/og.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <title>Attention Packet Loss</title>
 <style>
 :root{--bg:#070b12;--p:#0d1420;--l:#1c2a3d;--fg:#d7e3f4;--d:#6f86a3;--g:#7dffb2;--m:#ff5cc8;--c:#5cd6ff;--y:#ffd166}
@@ -19,7 +23,9 @@ input[type=range]{accent-color:var(--g)}
 .diag{margin:22px 0;padding:16px;border-left:4px solid var(--g);background:var(--p);border-radius:0 10px 10px 0}
 .tools{display:flex;gap:10px;flex-wrap:wrap}.tools button{padding:9px 16px}
 pre{white-space:pre-wrap;background:#04070c;border:1px solid var(--l);border-radius:10px;padding:14px;color:var(--g);display:none}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--c);outline-offset:2px}
 </style></head><body>
+<main>
 <a href="../">← portfolio</a>
 <h1>Attention Packet Loss</h1>
 <p class="sub">Your day is a network link. Log what used it. Every switch away from deep work drops packets. Playful estimate, not science. Data never leaves this tab.</p>
@@ -32,9 +38,10 @@ pre{white-space:pre-wrap;background:#04070c;border:1px solid var(--l);border-rad
  <div class="s"><i>PACKET LOSS (switch cost)</i><b id="pl" style="color:var(--m)">0%</b></div>
  <div class="s"><i>CONTEXT SWITCHES</i><b id="sw">0</b></div>
 </div>
-<div class="diag" id="diag">Log your first packet to get a diagnosis.</div>
+<div class="diag" id="diag" role="status">Log your first packet to get a diagnosis.</div>
 <div class="tools"><button id="undo">undo</button><button id="reset">reset day</button><button id="share">make report</button></div>
 <pre id="rep"></pre>
+</main>
 <script>
 const T={deep:['Deep work','focused, uninterrupted','#7dffb2',1],shallow:['Shallow work','email, admin','#5cd6ff',0],scroll:['Doomscroll','feeds, shorts','#ff5cc8',0],ping:['Notification ping','a buzz, a glance','#ffd166',0],ai:['AI chat','prompting &amp; waiting','#c4a1ff',0],meet:['Meeting','calls, standups','#ff9f5c',0]};
 let log=JSON.parse(localStorage.getItem('apl')||'[]');const $=s=>document.querySelector(s);

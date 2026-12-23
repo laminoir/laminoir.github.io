@@ -1,0 +1,52 @@
+---
+import { Image } from 'astro:assets';
+import CaseStudy from '../../layouts/CaseStudy.astro';
+import WakeDemo from '../../components/WakeDemo.astro';
+import report from '../../assets/lf-report-item.jpg';
+import notifications from '../../assets/lf-notifications.jpg';
+import claims from '../../assets/lf-item-claims.jpg';
+const sizes = '(min-width: 44rem) 640px, 94vw';
+const widths = [480, 640, 1280];
+---
+<CaseStudy page="/work/lost-and-found/" intro="A web app that helps BRAC University students return lost items to the right person, without publishing anyone's phone number.">
+  <h2>The problem</h2>
+  <p>Posting "found: black headphones" invites the wrong person to claim them. Posting your phone number beside it invites worse. The app needed a way to check ownership before two strangers share contact details.</p>
+
+  <h2>How a return works</h2>
+  <p>Posting and claiming need a BRACU email, so here are those screens.</p>
+  <ul>
+    <li>The finder posts the item and can add a question only the owner could answer.</li>
+    <li>A claimant answers it. The finder approves or rejects the claim.</li>
+    <li>With a question set, the finder's contact details appear only after approval. Without one, any signed-in student can see them.</li>
+    <li>When the owner confirms the return, the finder earns points.</li>
+  </ul>
+  <figure>
+    <Image src={claims} alt="A found item page where the finder reviews claims and their answers" {widths} {sizes} />
+    <figcaption>The finder's view of claims. All posts shown are sample data.</figcaption>
+  </figure>
+
+  <figure>
+    <Image src={notifications} alt="Notifications page: someone answered the finder's question, and a found item may match a lost post" {widths} {sizes} />
+    <figcaption>The app tells students about claims and possible matches.</figcaption>
+  </figure>
+
+  <h2>Decisions I made</h2>
+  <ul>
+    <li><strong>University accounts only.</strong> Sign-up needs a BRACU address, confirmed by an emailed link. Passwords are hashed with bcrypt.</li>
+    <li><strong>Simple matching.</strong> A new post is compared with open posts of the opposite type in the same category, by the words they share. If enough match, both students are told.</li>
+    <li><strong>A time limit for finders.</strong> A finder sets a claim deadline at most two days ahead. If nobody has claimed the item by then, the post points people to the university's lost and found desk.</li>
+    <li><strong>Limits on emails.</strong> A verification email can be sent again at most three times an hour to one address, so nobody can use the form to flood an inbox.</li>
+  </ul>
+  <figure>
+    <Image src={report} alt="Form for reporting a lost or found item" {widths} {sizes} />
+    <figcaption>Reporting an item.</figcaption>
+  </figure>
+
+  <h2>What it can't do yet</h2>
+  <ul>
+    <li>Matching compares words, so "earbuds" and "headphones" will not find each other.</li>
+    <li>Email limits are kept in memory and reset when the server restarts.</li>
+    <li>It runs on free hosting, so the first visit is slow.</li>
+  </ul>
+  <WakeDemo />
+</CaseStudy>

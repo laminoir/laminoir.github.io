@@ -1,0 +1,41 @@
+---
+import CaseStudy from '../../layouts/CaseStudy.astro';
+---
+<CaseStudy
+  page="/work/document-intelligence/"
+  intro="Reads invoices from PDFs, scans and spreadsheets, checks every value, and sends the doubtful ones to a person with the reason."
+  note="This was a take-home assessment, built with extensive help from Claude Code: analysis, code, tests and documents.">
+  <h2>The problem</h2>
+  <p>A system that reads 97% of values correctly, but can't say which 3% are wrong, saves very little. Someone still has to check everything. So the goal was not only to read invoices, but to know which results can be trusted.</p>
+
+  <h2>How it works</h2>
+  <ul>
+    <li><strong>Read.</strong> Text comes from the file itself or from OCR, and every value keeps its place on the page.</li>
+    <li><strong>Copy, not guess.</strong> A language model running on the same computer returns text exactly as printed. If that text isn't in the document, it is refused.</li>
+    <li><strong>Check.</strong> Ordinary code tests totals, dates, duplicates and missing fields.</li>
+    <li><strong>Review.</strong> A person sees the reason and the exact spot, as in the picture above.</li>
+  </ul>
+
+  <h2>What the measurements showed</h2>
+  <p>The submitted version was tested on 60 new synthetic invoices:</p>
+  <ul>
+    <li>17 passed without review, and none of those 17 was wrong.</li>
+    <li>All 19 planted faults were caught.</li>
+    <li>Only 33 of the 60 were completely right, item rows included. The system reduces checking. It doesn't end it.</li>
+  </ul>
+  <p>Seventeen is a small sample, so the true error rate could still be as high as 18%.</p>
+
+  <h2>What testing changed</h2>
+  <ul>
+    <li>Hidden text in two test PDFs changed the supplier's name and still passed. The supplier is now compared with the letterhead.</li>
+    <li>Two invoices can have equal totals and different items, so item rows are now compared as well.</li>
+    <li>The model often left table numbers empty. Code now reads tables that add up, which was more accurate and faster.</li>
+  </ul>
+
+  <h2>What isn't proven</h2>
+  <ul>
+    <li>No real company invoices were available, so real-world accuracy is unknown.</li>
+    <li>Poor scans are flagged often, on purpose.</li>
+    <li>The AI model has not been tested inside the Docker setup.</li>
+  </ul>
+</CaseStudy>

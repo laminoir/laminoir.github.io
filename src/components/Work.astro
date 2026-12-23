@@ -1,0 +1,39 @@
+---
+import { Image } from 'astro:assets';
+import Proof from './Proof.astro';
+import { featured } from '../data/projects';
+---
+<section id="work" class="section wrap" aria-labelledby="work-title">
+  <h2 id="work-title">Projects to start with</h2>
+  {featured.map((p, i) => (
+    <article>
+      <a class="shot" href={p.page} tabindex="-1" aria-hidden="true">
+        <Image src={p.image} alt="" widths={[480, 800, 1184, 1368]} sizes="(min-width: 76rem) 1184px, 94vw" loading={i ? 'lazy' : 'eager'} />
+      </a>
+      <div class="with-proof">
+        <div class="prose">
+          <h3><a href={p.page}>{p.title}</a></h3>
+          <p>{p.summary}</p>
+          {p.work && <p class="soft">{p.work}</p>}
+          <p class="stack">{p.stack}</p>
+          <p><a class="more" href={p.page}>How it works<span class="visually-hidden">: {p.title}</span></a></p>
+        </div>
+        <Proof items={p.proof} label={`Where to check ${p.title}`} />
+      </div>
+    </article>
+  ))}
+</section>
+<style>
+  article { margin-top: clamp(2.5rem, 5vw, 3.5rem); }
+  article + article { margin-top: clamp(5rem, 9vw, 7.5rem); }
+  .shot { display: block; background: var(--wash); border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; margin-bottom: 2rem; }
+  .shot :global(img) { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  @media (max-width: 40rem) { .shot :global(img) { aspect-ratio: 4 / 3; } }
+  .shot:hover :global(img) { transform: scale(1.015); }
+  h3 { font-size: clamp(1.625rem, 1.3rem + 1.2vw, 2.125rem); letter-spacing: -0.02em; }
+  h3 a { color: inherit; text-decoration: none; }
+  h3 a:hover { text-decoration: underline; }
+  .soft { color: var(--soft); }
+  .stack { font-size: var(--text-s); color: var(--soft); }
+  .more { font-weight: 550; }
+</style>

@@ -1,0 +1,36 @@
+---
+import { skills } from '../data/background';
+---
+<section id="skills" class="section wrap" aria-labelledby="skills-title">
+  <h2 id="skills-title">Skills, and where I used them</h2>
+  <p class="lede">If I can't point to a public project that uses it, it isn't on this list.</p>
+  <div class="areas">
+    {skills.map((s) => (
+      <div class="area">
+        <h3>{s.area}</h3>
+        <ul>
+          {s.items.map((i) => (
+            <li>
+              <span class="skill">{i.name}{i.assisted && <span aria-hidden="true">*</span>}{i.assisted && <span class="visually-hidden"> (used with AI help)</span>}</span>
+              <span class="where">{i.where.map((w, n) => <>{n > 0 && ', '}<a href={w.href}>{w.label}</a></>)}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+  <p class="foot">* So far I have used these only in a project built with extensive AI help.</p>
+</section>
+<style>
+  .lede { margin-top: 1rem; }
+  .areas { margin-top: 2.5rem; }
+  .area { display: grid; gap: 0.25rem var(--gap); padding-block: 1.25rem; border-top: 1px solid var(--rule); }
+  h3 { font-size: var(--text-m); line-height: 1.6; padding-block: 0.25rem; }
+  li { display: grid; gap: 0 1.5rem; padding-block: 0.25rem; }
+  .skill { font-weight: 500; }
+  .where { color: var(--soft); font-size: var(--text-s); }
+  .where a { display: inline-block; padding-block: 0.15rem; }
+  .foot { margin-top: 0.5rem; padding-top: 1rem; border-top: 1px solid var(--rule); color: var(--soft); font-size: var(--text-s); }
+  @media (min-width: 40rem) { li { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: baseline; } }
+  @media (min-width: 60rem) { .area { grid-template-columns: 12rem minmax(0, 1fr); } }
+</style>

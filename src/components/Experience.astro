@@ -1,0 +1,22 @@
+---
+import { experience } from '../data/background';
+---
+<section class="section wrap" aria-labelledby="exp-title">
+  <h2 id="exp-title">Experience and activities</h2>
+  <ul>
+    {experience.map((e) => (
+      <li>
+        <p class="when">{e.when}</p>
+        <div class="prose"><h3>{e.role}</h3><p class="place">{e.place}</p>{e.text && <p>{e.text}</p>}</div>
+      </li>
+    ))}
+  </ul>
+</section>
+<style>
+  ul { margin-top: 2.5rem; }
+  li { display: grid; gap: 0.25rem var(--gap); padding-block: 1.5rem; border-top: 1px solid var(--rule); }
+  @media (min-width: 60rem) { li { grid-template-columns: 12rem minmax(0, 1fr); } }
+  .when, .place { color: var(--soft); }
+  h3 { font-size: 1.1875rem; }
+  .prose > * + * { margin-top: 0.35rem; }
+</style>

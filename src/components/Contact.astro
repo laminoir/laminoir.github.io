@@ -1,0 +1,15 @@
+---
+import { site } from '../data/site';
+---
+<section id="contact" class="section wrap" aria-labelledby="contact-title">
+  <h2 id="contact-title">Have a role, or a question about the code?</h2>
+  <p class="mail"><a href={`mailto:${site.email}`}>{site.email}</a></p>
+  <div class="actions">
+    <a href={site.cv} download>Download CV</a>
+    <a href={site.linkedin}>LinkedIn</a>
+    <a href={site.github}>GitHub</a>
+  </div>
+</section>
+<style>
+  .mail { margin-block: 1.5rem; font-size: clamp(1.125rem, 0.6rem + 2.6vw, 2.25rem); font-weight: 550; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+</style>

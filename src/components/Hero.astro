@@ -1,0 +1,46 @@
+---
+import Proof from './Proof.astro';
+import { site } from '../data/site';
+const proof = [
+  { id: 'live', text: 'BRACU Lost & Found runs on a public server.', link: 'Open the live app', href: 'https://bracu-lost-and-found-03u9.onrender.com' },
+  { id: 'tested', text: '23 automated tests run on every change to its main branch.', link: 'See the test runs', href: 'https://github.com/laminoir/bracu-lost-and-found/actions/workflows/ci.yml' },
+  { id: 'open', text: 'The code behind the projects here is public.', link: 'Read it on GitHub', href: `${site.github}?tab=repositories` },
+];
+---
+<section class="hero wrap with-proof" aria-labelledby="hero-title">
+  <div>
+    <p class="who">Final-year computer science student, BRAC University</p>
+    <h1 id="hero-title">
+      Full stack developer with{' '}
+      <a class="claim draw" data-claim="live" href={proof[0].href} style="--d:.25s">live apps</a>,{' '}
+      <a class="claim draw" data-claim="tested" href={proof[1].href} style="--d:.5s">automated tests</a>{' '}and{' '}
+      <a class="claim draw" data-claim="open" href={proof[2].href} style="--d:.75s">public code</a>.
+    </h1>
+    <p class="lede">
+      I'm Lamia. I build web apps with MongoDB, Express, React and Node.js, from the database to deployment.
+      I'm based in Dhaka and looking for an internship or a junior developer role.
+    </p>
+    <div class="actions">
+      <a class="btn" href="#work">View projects</a>
+      <a href={site.cv} download>Download CV</a>
+      <a href={`mailto:${site.email}`}>Email me</a>
+      <a href={site.github}>GitHub</a>
+      <a href={site.linkedin}>LinkedIn</a>
+    </div>
+  </div>
+  <Proof items={proof} label="Proof for the claims above" />
+</section>
+<style>
+  .hero { padding-top: clamp(3rem, 8vw, 6.5rem); align-items: end; }
+  .who { color: var(--plum); font-weight: 550; margin-bottom: 1.25rem; }
+  h1 { font-size: var(--text-hero); line-height: 1.06; letter-spacing: -0.035em; }
+  .lede { margin-block: 1.75rem 2rem; }
+  @media (min-width: 23rem) { .claim { white-space: nowrap; } }
+  .claim:hover, .claim:focus-visible { text-decoration: underline; text-decoration-thickness: 0.05em; }
+  /* Pointing at a claim lights up its proof. No script needed. */
+  .hero:has([data-claim='live']:is(:hover, :focus-visible)) :global([data-proof='live']),
+  .hero:has([data-claim='tested']:is(:hover, :focus-visible)) :global([data-proof='tested']),
+  .hero:has([data-claim='open']:is(:hover, :focus-visible)) :global([data-proof='open']) {
+    background: var(--mark); box-shadow: 0 0 0 0.5rem var(--mark);
+  }
+</style>

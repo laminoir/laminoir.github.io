@@ -1,5 +1,9 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Face detection in your browser that tracks time at your desk. The video stays on your device.">
+<link rel="canonical" href="https://laminoir.github.io/focus-guard/">
+<meta property="og:type" content="website"><meta property="og:title" content="Focus Guard"><meta property="og:description" content="Face detection in your browser that tracks time at your desk. The video stays on your device."><meta property="og:url" content="https://laminoir.github.io/focus-guard/"><meta property="og:image" content="https://laminoir.github.io/og.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <title>Focus Guard: real-time face detection</title>
 <style>
 :root{--bg:#070b12;--p:#0d1420;--l:#1c2a3d;--fg:#d7e3f4;--d:#6f86a3;--g:#7dffb2;--m:#ff5cc8;--c:#5cd6ff;--y:#ffd166}
@@ -22,24 +26,26 @@ input[type=range]{accent-color:var(--g)}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:14px}
 .s{background:var(--p);border:1px solid var(--l);border-radius:10px;padding:14px}.s i{font-style:normal;color:var(--d);font-size:.72rem;display:block}.s b{font-size:1.6rem}
 .note{margin-top:22px;padding:14px;border-left:4px solid var(--c);background:var(--p);border-radius:0 10px 10px 0;color:var(--d);font-size:.9rem}
-input[type=file]{display:none}
+input[type=file]{position:absolute;width:1px;height:1px;opacity:0}input[type=file]:focus-visible+label{outline:3px solid var(--c);outline-offset:2px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--c);outline-offset:2px}
 </style></head><body>
+<main>
 <a href="../">← portfolio</a>
 <h1>Focus Guard</h1>
 <p class="sub">Real-time face detection in your browser. It watches whether you are at your desk and tracks your focus time. Everything runs on your device. No video is uploaded or stored.</p>
 
 <div class="stage mirror" id="stage">
-  <div class="msg" id="msg">Press <b>Start camera</b> and allow access.<br>Or use <b>Try a photo</b> if you have no camera.</div>
+  <div class="msg" id="msg" role="status">Press <b>Start camera</b> and allow access.<br>Or use <b>Try a photo</b> if you have no camera.</div>
   <video id="vid" playsinline muted hidden></video>
   <img id="img" hidden alt="">
-  <canvas id="cv"></canvas>
+  <canvas id="cv" aria-hidden="true"></canvas>
   <div class="badge" id="badge" hidden></div>
 </div>
 
 <div class="tools">
   <button class="go" id="start">Start camera</button>
   <button id="stop" disabled>Stop</button>
-  <label class="btn" for="file">Try a photo</label><input type="file" id="file" accept="image/*">
+  <input type="file" id="file" accept="image/*"><label class="btn" for="file">Try a photo</label>
   <button id="reset" disabled>Reset session</button>
 </div>
 <div class="row"><label for="gap">Alert me after</label><input id="gap" type="range" min="3" max="60" value="10"><b id="gv">10</b>s away
@@ -56,6 +62,7 @@ input[type=file]{display:none}
 
 <div class="note"><b>How it works.</b> A small neural network (BlazeFace, via MediaPipe Tasks) runs in WebAssembly on your device. Each video frame is scanned for faces, boxes are drawn on a canvas, and a timer counts the seconds when no face is seen. It detects faces. It does not identify who they are.</div>
 
+</main>
 <script type="module">
 import {FaceDetector,FilesetResolver} from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs";
 const $=s=>document.querySelector(s);

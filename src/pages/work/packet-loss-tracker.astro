@@ -1,0 +1,34 @@
+---
+import CaseStudy from '../../layouts/CaseStudy.astro';
+const rule = `delLog: db.prepare(
+  'DELETE FROM logs WHERE id = ? AND user_id = ?'
+)`;
+const proof = `assert.equal((await call(\`/logs/\${id}\`, 'DELETE', null, other)).status, 404);
+assert.equal((await call(\`/logs/\${id}\`, 'DELETE', null, token)).status, 204);`;
+---
+<CaseStudy page="/work/packet-loss-tracker/" intro="A focus tracker that treats attention like a network link, built on a small REST API with its own sign-in.">
+  <h2>The idea</h2>
+  <p>A network link can be busy and still deliver little, because packets get lost. A working day is similar. You log deep work, meetings, messages and scrolling, and the server works out how much deep work survived the interruptions.</p>
+
+  <h2>How one user's data stays private</h2>
+  <p>Every query for logs includes the signed-in user's id, so the database itself won't touch another person's row:</p>
+  <pre tabindex="0" role="region" aria-label="SQL used to delete a log"><code>{rule}</code></pre>
+  <p>A test creates two users. The second one tries to delete the first one's log and gets "not found". Then the real owner deletes it:</p>
+  <pre tabindex="0" role="region" aria-label="Test for data isolation"><code>{proof}</code></pre>
+
+  <h2>Decisions I made</h2>
+  <ul>
+    <li><strong>Passwords</strong> are hashed with scrypt and a separate random salt for each user.</li>
+    <li><strong>Session tokens</strong> are stored only as hashes, so a leaked database would not hand out working sign-ins.</li>
+    <li><strong>Every input is checked</strong> on the server, and values reach SQL only as parameters.</li>
+    <li><strong>SQLite</strong> is built into Node.js, so the project runs without installing a database.</li>
+  </ul>
+
+  <h2>What it can't do yet</h2>
+  <ul>
+    <li>Sessions last until you sign out. They should expire.</li>
+    <li>Sign-in attempts are not limited.</li>
+    <li>Each switch costs a fixed five minutes. That is an assumption, not a measurement.</li>
+    <li>This version isn't hosted. The browser version shows the idea without the server.</li>
+  </ul>
+</CaseStudy>

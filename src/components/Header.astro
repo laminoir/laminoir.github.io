@@ -1,0 +1,22 @@
+---
+import { site, nav } from '../data/site';
+---
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="name" href="/">{site.name}</a>
+    <nav aria-label="Main">
+      <ul>{nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}<li><a class="cv" href={site.cv} download aria-label="Download CV">CV</a></li></ul>
+    </nav>
+  </div>
+</header>
+<style>
+  .site-header { position: sticky; top: 0; z-index: 10; background: var(--paper); border-bottom: 1px solid var(--rule); }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1.5rem; min-height: 4rem; }
+  .name { color: var(--ink); font-weight: 600; text-decoration: none; padding-block: 0.5rem; }
+  ul { display: flex; gap: clamp(0.25rem, 2vw, 1.25rem); margin-inline: -0.5rem; }
+  li a { display: block; padding: 0.6rem 0.5rem; color: var(--ink); text-decoration: none; font-size: var(--text-s); }
+  li a:hover { color: var(--plum); text-decoration: underline; }
+  .cv { font-weight: 600; color: var(--plum); }
+  @media (max-width: 30rem) { .bar { padding-block: 0.4rem 0.15rem; } nav { width: 100%; } }
+</style>

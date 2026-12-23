@@ -1,0 +1,22 @@
+---
+// A note in the margin: what is claimed, and where to check it.
+interface Props { items: { text: string; link: string; href: string; id?: string }[]; label?: string }
+const { items, label = 'Where to check this' } = Astro.props;
+---
+<aside aria-label={label}>
+  <ul>
+    {items.map((i) => (
+      <li data-proof={i.id}>
+        <p>{i.text}</p>
+        <a href={i.href}>{i.link}</a>
+      </li>
+    ))}
+  </ul>
+</aside>
+<style>
+  ul { display: grid; gap: 1.25rem; }
+  li { border-left: 2px solid var(--plum); padding-left: 0.9rem; font-size: var(--text-s); line-height: 1.45; transition: background-color 0.2s, box-shadow 0.2s; }
+  p { color: var(--ink); }
+  a { display: inline-block; padding-block: 0.2rem; font-weight: 550; }
+  @media (min-width: 40rem) and (max-width: 59.99rem) { ul { grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); } }
+</style>

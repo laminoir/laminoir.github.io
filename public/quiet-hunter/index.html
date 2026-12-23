@@ -1,9 +1,12 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#070b12"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon.svg">
+<meta name="description" content="Turn your phone into a sound meter and rank the quietest places you find. Works offline, and audio stays on your device.">
+<link rel="canonical" href="https://laminoir.github.io/quiet-hunter/">
+<meta property="og:type" content="website"><meta property="og:title" content="Quiet Hunter"><meta property="og:description" content="Turn your phone into a sound meter and rank the quietest places you find. Works offline, and audio stays on your device."><meta property="og:url" content="https://laminoir.github.io/quiet-hunter/"><meta property="og:image" content="https://laminoir.github.io/og.png">
 <title>Quiet Hunter</title>
 <style>
 :root{--bg:#070b12;--p:#0d1420;--l:#1c2a3d;--fg:#d7e3f4;--d:#6f86a3;--g:#7dffb2;--m:#ff5cc8;--c:#5cd6ff;--y:#ffd166}
@@ -27,16 +30,19 @@ input{width:100%;font:inherit;padding:12px;border-radius:10px;border:1px solid v
 .q{font-size:1.4rem}.del{background:none;border:0;color:var(--m);font:inherit}
 .big-num{font-size:2.6rem;text-align:center;margin:6px 0}
 .note{color:var(--d);font-size:.72rem}
+a{color:var(--c)}.back{display:inline-block;margin-top:14px;font-size:.8rem}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--c);outline-offset:2px}
 </style></head><body>
-<header><h1>Quiet Hunter</h1><p class="sub">find silence. keep it. on-device only, nothing recorded.</p></header>
+<header><a class="back" href="../">← portfolio</a><h1>Quiet Hunter</h1><p class="sub">find silence. keep it. on-device only, nothing recorded.</p></header>
+<main>
 
 <section class="tab on" id="t-scan">
-  <div class="dial"><canvas id="cv"></canvas><div class="read"><b id="db">--</b><span>relative dB</span></div></div>
+  <div class="dial"><canvas id="cv" aria-hidden="true"></canvas><div class="read"><b id="db">--</b><span>relative dB</span></div></div>
   <div class="lbl" id="lbl">Tap start to listen</div>
   <button class="big" id="go">start listening</button>
-  <input id="spotName" placeholder="name this spot (e.g. library 2nd floor)" maxlength="40">
+  <input id="spotName" type="text" aria-label="Name this spot" placeholder="name this spot (e.g. library 2nd floor)" maxlength="40">
   <button class="big alt" id="save">sample 5s &amp; save this spot</button>
-  <p class="note" id="saveMsg"></p>
+  <p class="note" id="saveMsg" role="status"></p>
 </section>
 
 <section class="tab" id="t-spots">
@@ -46,14 +52,15 @@ input{width:100%;font:inherit;padding:12px;border-radius:10px;border:1px solid v
 <section class="tab" id="t-chal">
   <p class="sub">Stay in silence. If it gets loud for 3 seconds, the run breaks.</p>
   <div class="chips" id="mins"><button data-m="1">1 min</button><button data-m="5" class="on">5 min</button><button data-m="10">10 min</button></div>
-  <div class="card"><div class="row"><span>limit</span><b id="limV">45</b></div><input type="range" id="lim" min="25" max="70" value="45" style="padding:0"></div>
+  <div class="card"><div class="row"><span>limit</span><b id="limV">45</b></div><input type="range" id="lim" aria-label="Loudness limit" min="25" max="70" value="45" style="padding:0"></div>
   <div class="big-num" id="clock">05:00</div><div class="bar"><i id="prog" style="width:0"></i></div>
   <button class="big" id="run">start challenge</button>
-  <p class="lbl" id="cmsg"></p>
+  <p class="lbl" id="cmsg" role="status"></p>
   <div class="card row"><span>completed</span><b id="wins">0</b></div>
 </section>
 
-<nav><button data-t="scan" class="on">◉ scan</button><button data-t="spots">★ spots</button><button data-t="chal">◔ challenge</button></nav>
+</main>
+<nav aria-label="Sections"><button data-t="scan" class="on">◉ scan</button><button data-t="spots">★ spots</button><button data-t="chal">◔ challenge</button></nav>
 
 <script>
 const $=s=>document.querySelector(s);
@@ -91,7 +98,7 @@ $('#save').onclick=async()=>{
   const s=store.get('spots',[]);s.push({name,avg,t:Date.now()});store.set('spots',s);
   $('#saveMsg').textContent=`Saved "${name}" at ${avg} dB.`;$('#spotName').value='';$('#save').disabled=false;navigator.vibrate&&navigator.vibrate(60)};
 function renderSpots(){const s=store.get('spots',[]).map((x,i)=>({...x,i})).sort((a,b)=>a.avg-b.avg);
-  $('#spots').innerHTML=s.length?s.map((x,r)=>`<div class="card row"><div><span class="q">${r===0?'🏆':'#'+(r+1)}</span> <b>${esc(x.name)}</b><div class="note">${new Date(x.t).toLocaleDateString()}</div></div><div><b style="color:${word(x.avg)[1]}">${x.avg} dB</b> <button class="del" data-i="${x.i}">✕</button></div></div>`).join(''):'<div class="card note">No spots yet. Go scan somewhere quiet.</div>'}
+  $('#spots').innerHTML=s.length?s.map((x,r)=>`<div class="card row"><div><span class="q">${r===0?'🏆':'#'+(r+1)}</span> <b>${esc(x.name)}</b><div class="note">${new Date(x.t).toLocaleDateString()}</div></div><div><b style="color:${word(x.avg)[1]}">${x.avg} dB</b> <button class="del" data-i="${x.i}" aria-label="Delete ${esc(x.name)}">✕</button></div></div>`).join(''):'<div class="card note">No spots yet. Go scan somewhere quiet.</div>'}
 const esc=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 $('#spots').onclick=e=>{const b=e.target.closest('.del');if(!b)return;const s=store.get('spots',[]);s.splice(+b.dataset.i,1);store.set('spots',s);renderSpots()};
 // challenge

@@ -1,0 +1,10 @@
+---
+import { site } from '../data/site';
+---
+<footer class="wrap">
+  <p>© {new Date().getFullYear()} {site.name}</p>
+  <p><a href={`${site.github}/laminoir.github.io`}>Source of this site</a></p>
+</footer>
+<style>
+  footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; margin-top: var(--section); padding-block: 1.5rem 2.5rem; border-top: 1px solid var(--rule); color: var(--soft); font-size: var(--text-s); }
+</style>

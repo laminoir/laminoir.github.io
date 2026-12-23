@@ -1,0 +1,9 @@
+---
+// The Lost & Found API sleeps on free hosting. This asks it to wake while the
+// visitor reads, so the app is more likely to be ready when they open it.
+---
+<script>
+  addEventListener('load', () => {
+    fetch('https://bracu-lost-and-found-api.onrender.com/api/health', { mode: 'no-cors', credentials: 'omit', referrerPolicy: 'no-referrer' }).catch(() => {});
+  });
+</script>
