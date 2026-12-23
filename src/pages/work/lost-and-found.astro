@@ -19,6 +19,7 @@ const widths = [480, 640, 1280];
     <li>A claimant answers it. The finder approves or rejects the claim.</li>
     <li>With a question set, the finder's contact details appear only after approval. Without one, any signed-in student can see them.</li>
     <li>When the owner confirms the return, the finder earns points.</li>
+    <li>The owner is then invited to rate the app. Any signed-in student can also do it from the Feedback page.</li>
   </ul>
   <figure>
     <Image src={claims} alt="A found item page where the finder reviews claims and their answers" {widths} {sizes} />
@@ -35,7 +36,9 @@ const widths = [480, 640, 1280];
     <li><strong>University accounts only.</strong> Sign-up needs a BRACU address, confirmed by an emailed link. Passwords are hashed with bcrypt.</li>
     <li><strong>Simple matching.</strong> A new post is compared with open posts of the opposite type in the same category, by the words they share. If enough match, both students are told.</li>
     <li><strong>A time limit for finders.</strong> A finder sets a claim deadline at most two days ahead. If nobody has claimed the item by then, the post points people to the university's lost and found desk.</li>
-    <li><strong>Limits on emails.</strong> A verification email can be sent again at most three times an hour to one address, so nobody can use the form to flood an inbox.</li>
+    <li><strong>Limits on emails.</strong> A verification email can be sent again at most three times an hour to one address, so nobody can use the form to flood an inbox. Password reset emails have the same limit.</li>
+    <li><strong>Safe password resets.</strong> A reset link works once and expires after an hour. Using it signs the account out on every device.</li>
+    <li><strong>Honest ratings.</strong> Each student gets one review of the app, which they can edit. Comments stay private unless the writer agrees to show them. The average appears only after five reviews, and low ratings count and show like any other.</li>
   </ul>
   <figure>
     <Image src={report} alt="Form for reporting a lost or found item" {widths} {sizes} />

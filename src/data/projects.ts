@@ -18,11 +18,11 @@ export const featured: {
     image: lostFound,
     alt: 'Lost & Found home page with a search box, filters and cards for lost and found items',
     summary: 'Students report lost and found items, and the right owner gets them back. A finder can set a question only the owner could answer, and then their contact details stay hidden until they approve a claim.',
-    work: 'I built the React interface, the Express API, the MongoDB models, email verification, matching, tests and deployment.',
+    work: 'I built the React interface, the Express API, the MongoDB models, email verification, password reset, matching, student ratings, tests and deployment.',
     stack: 'React, Node.js, Express, MongoDB',
     proof: [
       { text: 'Browse without an account. Posting needs a BRACU email. The list can take up to a minute to wake up.', link: 'Open the live app', href: 'https://bracu-lost-and-found-03u9.onrender.com' },
-      { text: '23 tests, including full API runs against an in-memory database.', link: 'Read the tests', href: `${gh}/bracu-lost-and-found/tree/main/server/test` },
+      { text: '26 tests, including full API runs against an in-memory database.', link: 'Read the tests', href: `${gh}/bracu-lost-and-found/tree/main/server/test` },
       { text: 'Client, server and setup guide.', link: 'Source code', href: `${gh}/bracu-lost-and-found` },
     ],
   },
