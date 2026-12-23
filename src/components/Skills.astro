@@ -9,10 +9,10 @@ import { skills } from '../data/background';
       <div class="area">
         <h3>{s.area}</h3>
         <ul>
-          {s.items.map(({ name, project, assisted }) => (
+          {s.items.map(({ name, project }) => (
             <li>
               {project
-                ? <a class="box" href={project}><span class="name">{name}</span>{assisted && <><span aria-hidden="true">*</span><span class="visually-hidden"> (used with AI help)</span></>}</a>
+                ? <a class="box" href={project}><span class="name">{name}</span></a>
                 : <span class="box">{name}</span>}
             </li>
           ))}
@@ -20,7 +20,6 @@ import { skills } from '../data/background';
       </div>
     ))}
   </div>
-  <p class="foot">* So far, my public project with these was built with extensive AI help.</p>
 </section>
 <style>
   .lede { margin-top: 1rem; }
@@ -31,6 +30,6 @@ import { skills } from '../data/background';
   .box { display: block; padding: 0.4rem 0.85rem; border: 1px solid var(--rule); border-radius: 4px; background: var(--paper); color: var(--ink); font-size: 1rem; text-decoration: none; transition: border-color 0.15s, background-color 0.15s; }
   .name { text-decoration: underline; text-decoration-color: var(--plum); text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
   a.box:hover { border-color: var(--plum); background: var(--wash); }
-  .foot { padding-top: 1rem; border-top: 1px solid var(--rule); color: var(--soft); font-size: var(--text-s); }
+  .area:last-child { border-bottom: 1px solid var(--rule); }
   @media (min-width: 60rem) { .area { grid-template-columns: 12rem minmax(0, 1fr); } }
 </style>

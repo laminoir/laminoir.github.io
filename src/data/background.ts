@@ -8,34 +8,33 @@ const sky = `${gh}/3D-game-sky-drift`;
 const bank = `${gh}/Banking-System`;
 
 // "project" is a public project that uses the skill; its box becomes a link.
-// "assisted" marks skills whose only public project was built with heavy AI help.
-export const skills: { area: string; items: { name: string; project?: string; assisted?: boolean }[] }[] = [
+export const skills: { area: string; items: { name: string; project?: string }[] }[] = [
   { area: 'Frontend', items: [
     { name: 'HTML', project: lost }, { name: 'CSS', project: lost }, { name: 'JavaScript', project: lost },
     { name: 'React', project: lost }, { name: 'Next.js' }, { name: 'Bootstrap' }, { name: 'Tailwind CSS' },
     { name: 'Browser APIs', project: quiet },
   ] },
   { area: 'Backend', items: [
-    { name: 'Node.js', project: lost }, { name: 'Express', project: lost }, { name: 'FastAPI', project: doc, assisted: true },
+    { name: 'Node.js', project: lost }, { name: 'Express', project: lost }, { name: 'FastAPI', project: doc },
     { name: 'REST APIs', project: tracker }, { name: 'JWT sign-in', project: lost }, { name: 'Password hashing', project: tracker },
   ] },
   { area: 'Databases', items: [
-    { name: 'MongoDB', project: lost }, { name: 'Mongoose', project: lost }, { name: 'PostgreSQL', project: doc, assisted: true },
+    { name: 'MongoDB', project: lost }, { name: 'Mongoose', project: lost }, { name: 'PostgreSQL', project: doc },
     { name: 'MySQL' }, { name: 'MariaDB' }, { name: 'SQLite', project: tracker },
   ] },
   { area: 'Languages', items: [
-    { name: 'JavaScript', project: tracker }, { name: 'TypeScript', project: doc, assisted: true }, { name: 'Python', project: sky },
+    { name: 'JavaScript', project: tracker }, { name: 'TypeScript', project: doc }, { name: 'Python', project: sky },
     { name: 'C' }, { name: 'Assembly (8086)', project: bank },
   ] },
   { area: 'Tools', items: [
     { name: 'Git', project: `${gh}/bracu-lost-and-found/commits/main` }, { name: 'GitHub', project: gh },
     { name: 'GitHub Actions (CI)', project: `${gh}/bracu-lost-and-found/actions/workflows/ci.yml` },
-    { name: 'Docker', project: doc, assisted: true }, { name: 'Render', project: lost }, { name: 'Vercel' },
+    { name: 'Docker', project: doc }, { name: 'Render', project: lost }, { name: 'Vercel' },
     { name: 'Automated testing', project: `${gh}/bracu-lost-and-found/tree/main/server/test` },
   ] },
   { area: 'AI', items: [
-    { name: 'Face detection (MediaPipe)', project: focus }, { name: 'OCR', project: doc, assisted: true },
-    { name: 'Local language models', project: doc, assisted: true },
+    { name: 'Face detection (MediaPipe)', project: focus }, { name: 'OCR', project: doc },
+    { name: 'Local language models', project: doc },
   ] },
   { area: 'Design', items: [{ name: 'Figma' }, { name: 'Canva' }, { name: 'Illustrator' }, { name: 'Photoshop' }] },
 ];
