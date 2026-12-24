@@ -35,7 +35,7 @@ export const skills: { area: string; items: { name: string; project?: string }[]
 ];
 
 export const experience: { role: string; place: string; when: string; text?: string }[] = [
-  { role: 'Student Counsellor & Admissions Officer, internship', place: 'Study First Info Ltd., Banani, Dhaka', when: 'Dec 2026 – present' },
+  { role: 'Student Counsellor & Admissions Officer, internship', place: 'Study First Info Ltd., Banani, Dhaka', when: 'Dec 2026' },
   { role: 'Private tutor', place: 'Caretutors', when: 'May 2024 – Aug 2026', text: 'Taught computer science, maths and physics to O and A Level students, and all subjects at junior level. Rated 4.9 on the platform.' },
   { role: 'Member', place: 'BRAC University Adventure Club and Cultural Club', when: 'Activities' },
 ];
