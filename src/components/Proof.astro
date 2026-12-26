@@ -18,5 +18,6 @@ const { items, label = 'Where to check this' } = Astro.props;
   li { border-left: 2px solid var(--plum); padding-left: 0.9rem; font-size: var(--text-s); line-height: 1.45; transition: background-color 0.2s, box-shadow 0.2s; }
   p { color: var(--ink); }
   a { display: inline-block; padding-block: 0.2rem; font-weight: 550; }
+  @media (max-width: 40rem), (pointer: coarse) { a { padding-block: 0.75rem; } }
   @media (min-width: 40rem) and (max-width: 59.99rem) { ul { grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); } }
 </style>

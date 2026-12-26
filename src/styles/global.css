@@ -61,6 +61,12 @@ a:hover { text-decoration-thickness: 2px; }
 }
 .btn:hover { background: var(--plum-dark); }
 
+/* On phones and touch screens, links get a tap area at least 44px tall */
+@media (max-width: 40rem), (pointer: coarse) {
+  .actions { row-gap: 0.25rem; }
+  .actions a:not(.btn) { display: inline-block; padding-block: 0.55rem; }
+}
+
 /* The highlighter: used only on a claim that has proof beside it */
 .claim {
   color: inherit; text-decoration: none;
