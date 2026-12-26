@@ -4,7 +4,7 @@ import { site, nav } from '../data/site';
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap bar">
-    <a class="name" href="/"><span>{site.name}</span></a>
+    <a class="name" href="/">{site.name}</a>
     <nav aria-label="Main">
       <ul>{nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}<li><a class="cv" href={site.cv} download aria-label="Download CV">CV</a></li></ul>
     </nav>
@@ -14,8 +14,6 @@ import { site, nav } from '../data/site';
   .site-header { position: sticky; top: 0; z-index: 10; background: var(--paper); border-bottom: 1px solid var(--rule); }
   .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1.5rem; min-height: 4rem; }
   .name { color: var(--plum); font-weight: 600; text-decoration: none; padding-block: 0.5rem; }
-  .name span { background: var(--mark); padding: 0.15em 0.35em; margin-left: -0.35em; }
-  .name:hover span { text-decoration: underline; }
   ul { display: flex; gap: clamp(0.25rem, 2vw, 1.25rem); margin-inline: -0.5rem; }
   li a { display: block; padding: 0.6rem 0.5rem; color: var(--ink); text-decoration: none; font-size: var(--text-s); }
   li a:hover { color: var(--plum); text-decoration: underline; }
